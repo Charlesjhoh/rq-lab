@@ -42,4 +42,7 @@ next-env.d.ts
 
 # stt 비교 실험 (scripts/stt-compare.mjs) — 로컬 녹음/합성음성
 scripts/audio/
-scripts/__pycache__/
+__pycache__/
+
+# 레벨 기준점용 도서 발췌(저작권 자료) — 커밋하지 않음
+/data/anchors/

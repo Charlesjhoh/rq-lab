@@ -1,0 +1,1346 @@
+[
+ {
+  "level": 1,
+  "title": "The Red Hat",
+  "keywords": [
+   "모자",
+   "바람",
+   "공원"
+  ],
+  "content": "Tom has a red hat. He likes his hat. The wind comes. The hat flies up. It lands in a tree. Dad gets it down. Tom is happy. He puts it on.",
+  "word_count": 32,
+  "ar_min": 0.5,
+  "ar_max": 0.9,
+  "model_a": 0.66,
+  "wps": 4.0,
+  "cov95": 1.87
+ },
+ {
+  "level": 1,
+  "title": "A Frog in the Pond",
+  "keywords": [
+   "개구리",
+   "연못",
+   "점프"
+  ],
+  "content": "I see a green frog. It sits on a rock. The frog is wet. It looks at me. Then it jumps. Splash! It is in the pond now. I can not see it.",
+  "word_count": 33,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.75,
+  "wps": 4.1,
+  "cov95": 1.89
+ },
+ {
+  "level": 1,
+  "title": "My Fish",
+  "keywords": [
+   "물고기",
+   "애완동물",
+   "먹이"
+  ],
+  "content": "I have a little fish. Its name is Gus. Gus is gold. He swims all day. I feed him in the morning. He likes his food. Gus is a good fish.",
+  "word_count": 31,
+  "ar_min": 0.7,
+  "ar_max": 1.1,
+  "model_a": 0.95,
+  "wps": 4.4,
+  "cov95": 1.92
+ },
+ {
+  "level": 1,
+  "title": "The Big Box",
+  "keywords": [
+   "상자",
+   "놀이",
+   "고양이"
+  ],
+  "content": "Mom has a big box. I get in the box. It is my house. My cat gets in too. We sit and play. The box is fun. We stay in it all day.",
+  "word_count": 33,
+  "ar_min": 0.8,
+  "ar_max": 1.2,
+  "model_a": 0.96,
+  "wps": 4.7,
+  "cov95": 1.77
+ },
+ {
+  "level": 1,
+  "title": "Bath Time",
+  "keywords": [
+   "목욕",
+   "거품",
+   "오리"
+  ],
+  "content": "It is bath time. The water is warm. I have a duck. The duck is yellow. I make big bubbles. My hands get wet. I wash my face. Now I am clean.",
+  "word_count": 32,
+  "ar_min": 0.4,
+  "ar_max": 0.8,
+  "model_a": 0.64,
+  "wps": 4.0,
+  "cov95": 1.86
+ },
+ {
+  "level": 1,
+  "title": "Snow Day",
+  "keywords": [
+   "눈",
+   "겨울",
+   "눈사람"
+  ],
+  "content": "Look at the snow! It is white and cold. We go out to play. We make a snowman. He has a hat. He has a big smile. We like our snowman.",
+  "word_count": 31,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.85,
+  "wps": 4.4,
+  "cov95": 1.82
+ },
+ {
+  "level": 1,
+  "title": "The Bus",
+  "keywords": [
+   "버스",
+   "학교",
+   "친구"
+  ],
+  "content": "I wait for the bus. Here it comes. It is big and yellow. I get on. I sit with Kim. She is my friend. We talk and laugh. The bus goes to school.",
+  "word_count": 33,
+  "ar_min": 0.4,
+  "ar_max": 0.8,
+  "model_a": 0.59,
+  "wps": 4.1,
+  "cov95": 1.73
+ },
+ {
+  "level": 1,
+  "title": "A Hot Day",
+  "keywords": [
+   "여름",
+   "아이스크림",
+   "더위"
+  ],
+  "content": "It is a hot day. The sun is up. I am so hot. Mom gets ice cream. I get a pink one. It is cold and good. I eat it fast. Now I feel good.",
+  "word_count": 35,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.75,
+  "wps": 4.4,
+  "cov95": 1.75
+ },
+ {
+  "level": 1,
+  "title": "Pig in the Mud",
+  "keywords": [
+   "돼지",
+   "진흙",
+   "농장"
+  ],
+  "content": "The pig is in the mud. He lies in it all day. Now he is brown. The pig is glad. The farmer comes. He sees the pig. He has to wash him. The pig runs away.",
+  "word_count": 36,
+  "ar_min": 0.5,
+  "ar_max": 0.9,
+  "model_a": 0.72,
+  "wps": 4.5,
+  "cov95": 1.64
+ },
+ {
+  "level": 1,
+  "title": "My Bike",
+  "keywords": [
+   "자전거",
+   "아빠",
+   "연습"
+  ],
+  "content": "I have a new bike. It is blue. Dad helps me ride. He holds the back. I go and go. Dad lets go. I can ride! I ride to the end of the street.",
+  "word_count": 34,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.76,
+  "wps": 4.2,
+  "cov95": 1.83
+ },
+ {
+  "level": 1,
+  "title": "The Moon",
+  "keywords": [
+   "달",
+   "밤",
+   "하늘"
+  ],
+  "content": "It is night. I look up. I see the moon. It is big and round. It is so bright. I see stars too. I say good night to the moon. Then I go to bed.",
+  "word_count": 35,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.83,
+  "wps": 4.4,
+  "cov95": 1.82
+ },
+ {
+  "level": 1,
+  "title": "Lost Sock",
+  "keywords": [
+   "양말",
+   "찾기",
+   "강아지"
+  ],
+  "content": "I have one sock. Where is the other sock? It is not on my bed. It is not in my shoe. I look at my dog. He has my sock! He wants to play.",
+  "word_count": 34,
+  "ar_min": 0.5,
+  "ar_max": 0.9,
+  "model_a": 0.7,
+  "wps": 4.9,
+  "cov95": 1.43
+ },
+ {
+  "level": 1,
+  "title": "Rain",
+  "keywords": [
+   "비",
+   "우산",
+   "웅덩이"
+  ],
+  "content": "Rain is coming down. I get my coat. I get my boots. I take a red umbrella. I walk in the rain. I jump in a big puddle. My boots get wet. It is fun.",
+  "word_count": 35,
+  "ar_min": 0.7,
+  "ar_max": 1.1,
+  "model_a": 0.88,
+  "wps": 4.4,
+  "cov95": 1.88
+ },
+ {
+  "level": 1,
+  "title": "The Ant",
+  "keywords": [
+   "개미",
+   "빵",
+   "힘"
+  ],
+  "content": "An ant is on the ground. It finds some bread. The bread is big. The ant is small. But the ant is strong. It picks up the bread. It takes the bread home.",
+  "word_count": 33,
+  "ar_min": 0.9,
+  "ar_max": 1.3,
+  "model_a": 1.11,
+  "wps": 4.7,
+  "cov95": 1.92
+ },
+ {
+  "level": 1,
+  "title": "Cookies",
+  "keywords": [
+   "쿠키",
+   "할머니",
+   "굽기"
+  ],
+  "content": "Grandma and I make cookies. We mix and mix. We put them in the oven. Soon they are done. They smell so good. We let them cool. Then we eat them. Yum!",
+  "word_count": 32,
+  "ar_min": 0.8,
+  "ar_max": 1.2,
+  "model_a": 1.02,
+  "wps": 4.0,
+  "cov95": 2.25
+ },
+ {
+  "level": 1,
+  "title": "My Room",
+  "keywords": [
+   "방",
+   "정리",
+   "장난감"
+  ],
+  "content": "My room is a mess. Toys are on the floor. Books are on the bed. Mom says to clean up. I put the toys in a box. I put the books away. Now my room looks good.",
+  "word_count": 37,
+  "ar_min": 1.1,
+  "ar_max": 1.5,
+  "model_a": 1.29,
+  "wps": 5.3,
+  "cov95": 1.82
+ },
+ {
+  "level": 1,
+  "title": "The Duck Family",
+  "keywords": [
+   "오리",
+   "가족",
+   "호수"
+  ],
+  "content": "A mother duck walks by. Five little ducks come too. They go to the water. The mother duck gets in. The little ducks get in. They all swim in a line.",
+  "word_count": 31,
+  "ar_min": 1.1,
+  "ar_max": 1.5,
+  "model_a": 1.3,
+  "wps": 5.2,
+  "cov95": 1.89
+ },
+ {
+  "level": 1,
+  "title": "Kite",
+  "keywords": [
+   "연",
+   "바람",
+   "언덕"
+  ],
+  "content": "I have a kite. It is red and green. We go up the hill. The wind is strong. I run fast. The kite goes up. It goes up high in the sky. I hold on tight.",
+  "word_count": 36,
+  "ar_min": 0.7,
+  "ar_max": 1.1,
+  "model_a": 0.91,
+  "wps": 4.5,
+  "cov95": 1.84
+ },
+ {
+  "level": 1,
+  "title": "Sleepy Cat",
+  "keywords": [
+   "고양이",
+   "낮잠",
+   "햇빛"
+  ],
+  "content": "My cat is sleepy. She finds a sunny spot. She lies down. She closes her eyes. The sun is warm on her back. She sleeps for a long time. Then she wakes up and eats.",
+  "word_count": 35,
+  "ar_min": 1.0,
+  "ar_max": 1.4,
+  "model_a": 1.24,
+  "wps": 5.0,
+  "cov95": 1.91
+ },
+ {
+  "level": 1,
+  "title": "At the Beach",
+  "keywords": [
+   "바다",
+   "모래성",
+   "조개"
+  ],
+  "content": "We go to the beach. The sand is hot. I make a sand castle. My sister finds a shell. We run into the water. A wave comes. We jump over it. What a fun day!",
+  "word_count": 35,
+  "ar_min": 0.9,
+  "ar_max": 1.3,
+  "model_a": 1.15,
+  "wps": 4.4,
+  "cov95": 2.15
+ },
+ {
+  "level": 1,
+  "title": "The Egg",
+  "keywords": [
+   "알",
+   "병아리",
+   "닭"
+  ],
+  "content": "A hen sits on an egg. She sits for many days. One day the egg moves. A baby bird comes out. It is yellow and soft. It looks at its mom. The hen is proud.",
+  "word_count": 35,
+  "ar_min": 0.8,
+  "ar_max": 1.2,
+  "model_a": 1.04,
+  "wps": 5.0,
+  "cov95": 1.71
+ },
+ {
+  "level": 1,
+  "title": "Brush Your Teeth",
+  "keywords": [
+   "양치",
+   "칫솔",
+   "아침"
+  ],
+  "content": "I get up in the morning. I go to the sink. I get my toothbrush. I brush my teeth. I brush up and down. I drink some water. Now my teeth are clean.",
+  "word_count": 33,
+  "ar_min": 0.7,
+  "ar_max": 1.1,
+  "model_a": 0.86,
+  "wps": 4.7,
+  "cov95": 1.67
+ },
+ {
+  "level": 1,
+  "title": "The Little Seed",
+  "keywords": [
+   "씨앗",
+   "꽃",
+   "물주기"
+  ],
+  "content": "I plant a little seed. I give it water. I give it sun. I wait and wait. One day I see a green leaf. It gets big. Then a flower comes out. It is pink.",
+  "word_count": 35,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.81,
+  "wps": 4.4,
+  "cov95": 1.81
+ },
+ {
+  "level": 1,
+  "title": "My Dad",
+  "keywords": [
+   "아빠",
+   "가족",
+   "놀이"
+  ],
+  "content": "My dad is tall. He can hold me up high. He reads to me at night. He makes good pancakes. We play in the yard. I love my dad. He is my best friend.",
+  "word_count": 34,
+  "ar_min": 0.9,
+  "ar_max": 1.3,
+  "model_a": 1.11,
+  "wps": 4.9,
+  "cov95": 1.85
+ },
+ {
+  "level": 1,
+  "title": "Birthday",
+  "keywords": [
+   "생일",
+   "케이크",
+   "선물"
+  ],
+  "content": "Today is my birthday. I am six. Mom makes a big cake. My friends come to my house. They sing to me. We eat the cake. I get a gift. I like it a lot.",
+  "word_count": 35,
+  "ar_min": 0.5,
+  "ar_max": 0.9,
+  "model_a": 0.67,
+  "wps": 4.4,
+  "cov95": 1.66
+ },
+ {
+  "level": 1,
+  "title": "The Bee",
+  "keywords": [
+   "벌",
+   "꽃",
+   "꿀"
+  ],
+  "content": "A bee flies to a flower. It is a red flower. The bee lands on it. It gets some food. Now it flies to a new flower. The bee works all day. It makes honey.",
+  "word_count": 35,
+  "ar_min": 0.9,
+  "ar_max": 1.3,
+  "model_a": 1.14,
+  "wps": 5.0,
+  "cov95": 1.81
+ },
+ {
+  "level": 1,
+  "title": "Night Light",
+  "keywords": [
+   "잠",
+   "밤",
+   "무서움"
+  ],
+  "content": "It is dark in my room. I do not like the dark. Mom turns on a small light. Now I can see my bed. I can see my bear. I am not scared now. I go to bed.",
+  "word_count": 38,
+  "ar_min": 1.0,
+  "ar_max": 1.4,
+  "model_a": 1.22,
+  "wps": 5.4,
+  "cov95": 1.68
+ },
+ {
+  "level": 1,
+  "title": "Lunch",
+  "keywords": [
+   "점심",
+   "샌드위치",
+   "학교"
+  ],
+  "content": "It is time for lunch. I open my bag. I have a sandwich. I have an apple. I have some milk. My friend has a banana. We sit and eat. Then we go out to play.",
+  "word_count": 36,
+  "ar_min": 0.8,
+  "ar_max": 1.2,
+  "model_a": 0.96,
+  "wps": 4.5,
+  "cov95": 1.89
+ },
+ {
+  "level": 1,
+  "title": "The Bird Nest",
+  "keywords": [
+   "새",
+   "둥지",
+   "아기새"
+  ],
+  "content": "There is a nest in the tree. Three baby birds are in it. They want food. The mother bird comes back. She has a bug. She gives it to the babies.",
+  "word_count": 31,
+  "ar_min": 1.0,
+  "ar_max": 1.4,
+  "model_a": 1.16,
+  "wps": 5.2,
+  "cov95": 1.74
+ },
+ {
+  "level": 1,
+  "title": "Hide and Seek",
+  "keywords": [
+   "숨바꼭질",
+   "형제",
+   "놀이"
+  ],
+  "content": "We play hide and seek. My brother counts to ten. I run to hide. I get under the bed. He looks in the closet. He looks behind the door. He can not find me. I win!",
+  "word_count": 36,
+  "ar_min": 0.8,
+  "ar_max": 1.2,
+  "model_a": 0.99,
+  "wps": 4.5,
+  "cov95": 1.92
+ },
+ {
+  "level": 1,
+  "title": "To Grandpa's Farm",
+  "keywords": [
+   "버스",
+   "할아버지",
+   "농장"
+  ],
+  "content": "We get on a bus. It is long and fast. I sit and look out. I see cows and trees. I see a big hill. The bus is loud. We go to see Grandpa. He is at the farm.",
+  "word_count": 39,
+  "ar_min": 0.7,
+  "ar_max": 1.1,
+  "model_a": 0.89,
+  "wps": 4.9,
+  "cov95": 1.62
+ },
+ {
+  "level": 1,
+  "title": "My Shoes",
+  "keywords": [
+   "신발",
+   "끈",
+   "혼자"
+  ],
+  "content": "I have new shoes. They are white. They have long laces. I can not tie them. Mom shows me how. I try and try. Now I can tie my shoes. I do it all by myself.",
+  "word_count": 36,
+  "ar_min": 1.0,
+  "ar_max": 1.4,
+  "model_a": 1.17,
+  "wps": 4.5,
+  "cov95": 2.1
+ },
+ {
+  "level": 1,
+  "title": "The Puppy",
+  "keywords": [
+   "강아지",
+   "산책",
+   "공원"
+  ],
+  "content": "We get a puppy. He is small and brown. He has big ears. He likes to run. He licks my face. We take him to the park. He plays with a stick. He is so cute.",
+  "word_count": 36,
+  "ar_min": 0.6,
+  "ar_max": 1.0,
+  "model_a": 0.77,
+  "wps": 4.5,
+  "cov95": 1.7
+ },
+ {
+  "level": 1,
+  "title": "Fall Leaves",
+  "keywords": [
+   "가을",
+   "낙엽",
+   "갈퀴"
+  ],
+  "content": "It is fall. The leaves are red and orange. They fall from the trees. Dad and I make a big pile. I jump in it. The leaves fly up. We make the pile again.",
+  "word_count": 34,
+  "ar_min": 0.9,
+  "ar_max": 1.3,
+  "model_a": 1.05,
+  "wps": 4.9,
+  "cov95": 1.79
+ },
+ {
+  "level": 1,
+  "title": "New Books",
+  "keywords": [
+   "도서관",
+   "책",
+   "엄마"
+  ],
+  "content": "Mom and I go to get books. There are so many. I find a book about bears. Mom finds one too. We sit and read. I take my book home. I read it to my cat.",
+  "word_count": 36,
+  "ar_min": 1.0,
+  "ar_max": 1.4,
+  "model_a": 1.22,
+  "wps": 5.1,
+  "cov95": 1.82
+ },
+ {
+  "level": 2,
+  "title": "The Paper Boat",
+  "keywords": [
+   "종이배",
+   "비",
+   "시냇물"
+  ],
+  "content": "After the rain, Sam made a boat out of paper. He folded it with care. Then he took it outside. Water was running down the side of the street. Sam put his boat in the water. It went fast! Sam ran next to it. The boat went around a rock. Then it went under a bridge. At last, it got stuck in some leaves. Sam picked it up. It was wet, but he was happy. He wants to make a bigger boat next time.",
+  "word_count": 84,
+  "ar_min": 1.7,
+  "ar_max": 2.1,
+  "model_a": 1.92,
+  "wps": 6.5,
+  "cov95": 1.95
+ },
+ {
+  "level": 2,
+  "title": "Pancake Morning",
+  "keywords": [
+   "팬케이크",
+   "아침",
+   "아빠"
+  ],
+  "content": "On Sunday, Dad and I make pancakes. First, I put the flour in a big bowl. Dad adds milk and eggs. I mix it all with a spoon. Dad puts the pan on the stove. He pours in the mix. Soon there are little holes on top. That means it is time to flip it. Dad lets me try. I flip it high, and it lands in the pan! We eat our pancakes with butter and fruit. They are so good.",
+  "word_count": 81,
+  "ar_min": 1.9,
+  "ar_max": 2.3,
+  "model_a": 2.13,
+  "wps": 6.8,
+  "cov95": 2.06
+ },
+ {
+  "level": 2,
+  "title": "The Class Fish",
+  "keywords": [
+   "물고기",
+   "학급",
+   "책임"
+  ],
+  "content": "Our class has a fish named Bubbles. He is orange and white. He lives in a tank on the teacher's desk. Each week, one kid gets to take care of him. This week, it is my turn. In the morning, I give him a little bit of food. Not too much! I watch him swim to the top to eat. On Friday, I help clean his tank. I like taking care of Bubbles. I hope I get another turn soon.",
+  "word_count": 80,
+  "ar_min": 2.0,
+  "ar_max": 2.4,
+  "model_a": 2.23,
+  "wps": 7.3,
+  "cov95": 1.97
+ },
+ {
+  "level": 2,
+  "title": "A Walk in the Woods",
+  "keywords": [
+   "숲",
+   "산책",
+   "자연"
+  ],
+  "content": "Mom and I took a walk in the woods. The trees were very tall. We could hear birds singing. We saw a squirrel run up a tree. It had a nut in its mouth. Then we came to a little stream. The water was clear and cold. We saw small fish in it. Mom found a big flat rock. We sat on it and ate our snack. Then we walked back home. My legs were tired, but I had fun.",
+  "word_count": 80,
+  "ar_min": 1.8,
+  "ar_max": 2.2,
+  "model_a": 2.05,
+  "wps": 6.7,
+  "cov95": 2.01
+ },
+ {
+  "level": 2,
+  "title": "Show and Tell",
+  "keywords": [
+   "발표",
+   "조개",
+   "학교"
+  ],
+  "content": "Today was show and tell at school. I brought a big shell. I found it at the beach last summer. When it was my turn, I stood in front of the class. My hands were shaking a little. I held up the shell. I told everyone where I found it. Then I let them hold it to their ears. They could hear a sound like the ocean. Everyone thought it was cool. I felt proud. Next time, I will bring my rock.",
+  "word_count": 82,
+  "ar_min": 1.9,
+  "ar_max": 2.3,
+  "model_a": 2.07,
+  "wps": 6.8,
+  "cov95": 1.97
+ },
+ {
+  "level": 2,
+  "title": "The Big Storm",
+  "keywords": [
+   "폭풍",
+   "천둥",
+   "가족"
+  ],
+  "content": "Last night, there was a big storm. The wind blew hard. Rain hit the windows. Then the lights went out! My little brother was scared. Mom found some candles and lit them. Dad got a flashlight. We all sat together on the couch. Dad told us a funny story. We heard the thunder, but we laughed anyway. After a while, the storm went away. The lights came back on. My brother was asleep on Mom's lap.",
+  "word_count": 76,
+  "ar_min": 1.9,
+  "ar_max": 2.3,
+  "model_a": 2.11,
+  "wps": 5.8,
+  "cov95": 2.4
+ },
+ {
+  "level": 3,
+  "title": "The Lemonade Stand",
+  "keywords": [
+   "레모네이드",
+   "장사",
+   "여름"
+  ],
+  "content": "On a hot Saturday, Maya and her brother set up a lemonade stand. They made a sign with big blue letters. Dad helped them squeeze the lemons and add sugar. At first, nobody stopped. Maya started to feel sad. Then a man walking his dog bought two cups. After that, more people came. A mail carrier stopped, and so did a girl on a bike. By the end of the day, their jar was full of coins. Maya and her brother counted the money together. They decided to buy a new ball and save the rest. It was a very good day.",
+  "word_count": 102,
+  "ar_min": 2.5,
+  "ar_max": 2.9,
+  "model_a": 2.66,
+  "wps": 8.5,
+  "cov95": 2.02
+ },
+ {
+  "level": 3,
+  "title": "How Bees Help Flowers",
+  "keywords": [
+   "벌",
+   "꽃가루",
+   "식물"
+  ],
+  "content": "Bees are small, but they do a very big job. When a bee visits a flower, it drinks a sweet juice called nectar. While it drinks, yellow dust sticks to its legs and body. This dust is called pollen. Then the bee flies to another flower. Some of the pollen falls off there. This helps the flower make seeds. Later, the seeds can grow into new plants. Many fruits we eat, like apples and berries, need bees to grow. Without bees, there would be far fewer flowers and fruits. That is why people try to keep bees safe.",
+  "word_count": 98,
+  "ar_min": 3.1,
+  "ar_max": 3.5,
+  "model_a": 3.28,
+  "wps": 8.9,
+  "cov95": 2.54
+ },
+ {
+  "level": 3,
+  "title": "The New Kid",
+  "keywords": [
+   "전학생",
+   "우정",
+   "학교"
+  ],
+  "content": "A new boy named Sam joined our class on Monday. He stood at the front of the room and looked at his shoes. Our teacher said he had moved here from far away. At lunch, Sam sat alone at the end of the table. I remembered my first day at this school. Nobody talked to me, and I felt lonely. So I picked up my tray and sat next to him. I asked him what games he liked. He smiled and said he loved soccer. After lunch, we played soccer with my friends. Now Sam is one of my best friends.",
+  "word_count": 101,
+  "ar_min": 3.0,
+  "ar_max": 3.4,
+  "model_a": 3.22,
+  "wps": 9.2,
+  "cov95": 2.4
+ },
+ {
+  "level": 3,
+  "title": "A Trip to the Farm",
+  "keywords": [
+   "농장",
+   "소",
+   "현장학습"
+  ],
+  "content": "Our class took a trip to a farm last week. The farmer met us at the big red barn. First, she showed us the cows. One cow was eating hay, and another was sleeping in the sun. Then we watched the farmer milk a goat. Next, we fed the chickens some corn. They ran around our feet and made funny sounds. After that, we picked green beans in the garden. At the end of the day, the farmer gave each of us a fresh egg. I held mine very carefully on the bus ride home.",
+  "word_count": 95,
+  "ar_min": 2.9,
+  "ar_max": 3.3,
+  "model_a": 3.12,
+  "wps": 9.5,
+  "cov95": 2.21
+ },
+ {
+  "level": 3,
+  "title": "Why Leaves Change Color",
+  "keywords": [
+   "단풍",
+   "가을",
+   "나무"
+  ],
+  "content": "In summer, most leaves are bright green. They are green because of something inside them that helps the tree make food from sunlight. In fall, the days get shorter and cooler. Trees begin to get ready for winter. They stop making food in their leaves. As the green color fades, other colors start to show. Some leaves turn yellow or orange. Others turn red or purple. After a while, the leaves dry out and fall to the ground. The trees rest during the cold winter. In spring, new green leaves grow again.",
+  "word_count": 92,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 3.03,
+  "wps": 8.4,
+  "cov95": 2.44
+ },
+ {
+  "level": 3,
+  "title": "The Broken Vase",
+  "keywords": [
+   "정직",
+   "실수",
+   "엄마"
+  ],
+  "content": "Leo was playing catch inside the house. He knew it was not allowed. He threw the ball too high, and it hit Mom's blue vase. The vase fell to the floor. It broke into many pieces. Leo felt his face get hot. At first, he wanted to hide the pieces under the couch. Then he thought about how Mom would feel. When Mom came home, Leo told her what happened. She was upset about the vase. But she gave him a big hug. She said she was proud of him for telling the truth. Then they cleaned up the mess together.",
+  "word_count": 101,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 3.01,
+  "wps": 7.8,
+  "cov95": 2.6
+ },
+ {
+  "level": 3,
+  "title": "The Moon at Night",
+  "keywords": [
+   "달",
+   "밤하늘",
+   "과학"
+  ],
+  "content": "Have you ever seen the moon change shape? Some nights it looks like a big round ball. Other nights it looks like a thin smile. But the moon does not really change. The moon does not make its own light. The sun shines on it. The moon moves around the Earth. As it moves, we see different parts of its bright side. When we see all of the bright side, we call it a full moon. When we see none of it, we call it a new moon. It takes about a month for the moon to show all its shapes.",
+  "word_count": 101,
+  "ar_min": 2.9,
+  "ar_max": 3.3,
+  "model_a": 3.11,
+  "wps": 9.2,
+  "cov95": 2.29
+ },
+ {
+  "level": 3,
+  "title": "Grandpa's Garden",
+  "keywords": [
+   "할아버지",
+   "텃밭",
+   "채소"
+  ],
+  "content": "Every spring, I help my grandpa plant his garden. First, we pull the weeds. Then we dig up the dirt to make it soft. Grandpa makes long rows with a stick. I drop the seeds into the rows. He covers them with dirt. We plant carrots, beans, and tomatoes. After that, I water the garden every morning before school. In a few weeks, small green plants come up. By summer, the tomatoes are red and ready to pick. Grandpa says food from your own garden tastes the best. I think he is right about that.",
+  "word_count": 95,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 2.98,
+  "wps": 7.9,
+  "cov95": 2.53
+ },
+ {
+  "level": 3,
+  "title": "The Lost Puppy",
+  "keywords": [
+   "강아지",
+   "실종",
+   "이웃"
+  ],
+  "content": "On the way home from school, Ana found a small puppy by a fence. It had a red collar but no name tag. The puppy was shaking and looked scared. Ana picked it up and carried it home. Her mom helped her make signs. The signs said Found Puppy. They put them on poles all along the street. That evening, the phone rang. A girl named Rosa was crying with joy. Her puppy had run away that morning. When Rosa came to get him, he jumped into her arms. Then he licked her face over and over.",
+  "word_count": 97,
+  "ar_min": 2.7,
+  "ar_max": 3.1,
+  "model_a": 2.86,
+  "wps": 8.1,
+  "cov95": 2.35
+ },
+ {
+  "level": 3,
+  "title": "Penguins",
+  "keywords": [
+   "펭귄",
+   "남극",
+   "새"
+  ],
+  "content": "Penguins are birds, but they cannot fly. They are very good at swimming. Their wings help them move in the water. Most penguins live in cold places near the bottom of the world. They have thick feathers to keep them warm. They also have a layer of fat under their skin. Penguins eat fish and other small animals. On land, they walk on their short legs. They can also slide on their bellies across the ice. Many penguins live in large groups. When it gets very cold, they stand close to each other to stay warm.",
+  "word_count": 96,
+  "ar_min": 3.0,
+  "ar_max": 3.4,
+  "model_a": 3.22,
+  "wps": 8.7,
+  "cov95": 2.52
+ },
+ {
+  "level": 3,
+  "title": "The Science Fair",
+  "keywords": [
+   "과학전람회",
+   "실험",
+   "식물"
+  ],
+  "content": "For the science fair, Jada had a question. Do plants grow better with music? She planted beans in two pots. She put both pots by the same sunny window. She gave them the same amount of water. Every day, she played soft music for one pot. The other pot stayed quiet. Each morning, Jada measured the plants. She wrote the numbers in a notebook. After three weeks, the plants were almost the same height. Jada was surprised. She told the teachers that music did not seem to help. They said she had done a great job testing her idea.",
+  "word_count": 99,
+  "ar_min": 2.7,
+  "ar_max": 3.1,
+  "model_a": 2.92,
+  "wps": 7.6,
+  "cov95": 2.56
+ },
+ {
+  "level": 3,
+  "title": "Snow Fort",
+  "keywords": [
+   "눈",
+   "요새",
+   "겨울놀이"
+  ],
+  "content": "It snowed all night, so there was no school. Ben and his sister Kate put on warm coats and boots. They ran outside to play. They decided to build a snow fort. First, they made big balls of snow for the walls. Then they packed snow between the balls. This made the walls strong. Kate used a bucket to make blocks for the top. It took all morning, but at last the fort was done. They crawled inside with a bottle of hot milk. It was cold outside. But inside the fort, they felt warm and happy.",
+  "word_count": 97,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 2.98,
+  "wps": 8.1,
+  "cov95": 2.48
+ },
+ {
+  "level": 3,
+  "title": "Fire Safety",
+  "keywords": [
+   "화재",
+   "안전",
+   "소방"
+  ],
+  "content": "Firefighters came to our school to talk about fires. They told us to never play with matches. They showed us the sound a smoke alarm makes. If you hear that loud beeping, get out of the house right away. If there is smoke, stay low and crawl. The air near the floor is cleaner. Before you open a door, touch it with the back of your hand. If it feels hot, do not open it. Find another way out. Every family should pick a place to meet outside. Then everyone will know where to go.",
+  "word_count": 95,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 3.05,
+  "wps": 8.6,
+  "cov95": 2.37
+ },
+ {
+  "level": 3,
+  "title": "The Big Race",
+  "keywords": [
+   "달리기",
+   "경주",
+   "포기하지않기"
+  ],
+  "content": "Mia ran every day to get ready for the school race. When the race started, she ran as fast as she could. Halfway around, her shoe came untied. She tripped and fell on the grass. Other runners passed her one by one. Mia's knee hurt, and she wanted to stop. Then she heard her friends calling her name. She tied her shoe and stood up. Then she kept running. Mia did not win the race. She came in fifth. But her coach told her something special. He said getting back up was the bravest thing anyone did that day.",
+  "word_count": 99,
+  "ar_min": 2.6,
+  "ar_max": 3.0,
+  "model_a": 2.76,
+  "wps": 7.6,
+  "cov95": 2.4
+ },
+ {
+  "level": 3,
+  "title": "Rainy Day Fun",
+  "keywords": [
+   "비오는날",
+   "놀이",
+   "형제"
+  ],
+  "content": "It rained all day on Saturday, so Max and his little sister stayed inside. At first, they were bored. Then Max had an idea. They pulled the cushions off the couch and built a tall tower. They used a blanket to make a roof. Inside their tower, they read books with a flashlight. Later, they baked muffins with Dad. The kitchen smelled like warm blueberries. In the afternoon, they put on a puppet show for Mom with old socks. When the rain finally stopped, Max said it had been one of the best days ever.",
+  "word_count": 95,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 3.03,
+  "wps": 9.5,
+  "cov95": 2.12
+ },
+ {
+  "level": 3,
+  "title": "Where Rain Comes From",
+  "keywords": [
+   "비",
+   "구름",
+   "물의순환"
+  ],
+  "content": "Rain starts with water on the ground. The sun warms lakes, rivers, and oceans. Some of the water rises into the air. It turns into a gas we cannot see. High in the sky, the air is cold. There the water gas cools down. It turns back into very small drops. Many of these drops come together to make clouds. Sometimes the drops in a cloud get big and heavy. Then they fall to the ground as rain. The rain fills the rivers and lakes again. Then it all starts over. This is called the water cycle.",
+  "word_count": 97,
+  "ar_min": 2.6,
+  "ar_max": 3.0,
+  "model_a": 2.83,
+  "wps": 7.5,
+  "cov95": 2.52
+ },
+ {
+  "level": 3,
+  "title": "Lucy's Lost Tooth",
+  "keywords": [
+   "이빨",
+   "치아요정",
+   "성장"
+  ],
+  "content": "Lucy's front tooth had been loose for a week. She wiggled it with her tongue all day long. At dinner, she bit into a crunchy apple, and the tooth came out. Lucy looked at it in her hand and laughed. Now she had a gap in her smile. Before bed, she put the tooth in a small cup next to her pillow. In the morning, the tooth was gone. In its place was a shiny coin and a tiny note. The note said, Keep brushing your teeth! Lucy wondered who had written it.",
+  "word_count": 93,
+  "ar_min": 2.9,
+  "ar_max": 3.3,
+  "model_a": 3.13,
+  "wps": 9.3,
+  "cov95": 2.27
+ },
+ {
+  "level": 3,
+  "title": "Our Town Library",
+  "keywords": [
+   "도서관",
+   "책",
+   "지역사회"
+  ],
+  "content": "The library in our town is one of my favorite places. It has lots of books for kids and grown-ups. On Saturdays, a helper reads stories to little kids on a big rug. Anyone can use the computers there for free. Do you want to take a book home? You just need a library card. You can keep the book for two weeks. Then you bring it back so other people can read it. In the summer, the library has a reading game. Kids who read ten books get a prize. Last year, I won a new book bag.",
+  "word_count": 99,
+  "ar_min": 2.8,
+  "ar_max": 3.2,
+  "model_a": 3.01,
+  "wps": 9.0,
+  "cov95": 2.23
+ },
+ {
+  "level": 3,
+  "title": "The Kind Baker",
+  "keywords": [
+   "빵집",
+   "친절",
+   "이웃"
+  ],
+  "content": "Mr. Park had a small bakery on Pine Street. Every morning, he baked fresh bread and cookies. One cold morning, he saw an old woman outside his window. She was looking at the bread, but she did not come in. Mr. Park put a warm loaf of bread in a bag. He carried it outside and gave it to her. He said it was a gift. The woman thanked him with tears in her eyes. The next week, she came back to the bakery. She had made a warm hat for him. After that, they became good friends.",
+  "word_count": 98,
+  "ar_min": 2.9,
+  "ar_max": 3.3,
+  "model_a": 3.15,
+  "wps": 8.9,
+  "cov95": 2.4
+ },
+ {
+  "level": 3,
+  "title": "Camping Trip",
+  "keywords": [
+   "캠핑",
+   "별",
+   "가족"
+  ],
+  "content": "Last summer, my family went camping in the woods. We drove for three hours to get there. Dad and I set up the tent. Mom made a small fire. For dinner, we cooked hot dogs on long sticks. When it got dark, we made s'mores by the fire. Then we lay on a blanket and looked up at the sky. I had never seen so many stars. Dad showed me how to find the Big Dipper. That night, I fell asleep in the tent. I could hear the wind in the trees and the bugs singing all around us.",
+  "word_count": 99,
+  "ar_min": 2.5,
+  "ar_max": 2.9,
+  "model_a": 2.71,
+  "wps": 9.0,
+  "cov95": 1.93
+ },
+ {
+  "level": 4,
+  "title": "The Mystery of the Missing Lunch",
+  "keywords": [
+   "미스터리",
+   "점심",
+   "추리"
+  ],
+  "content": "When Carlos opened his lunch box at noon, his sandwich was gone. Only a few crumbs were left at the bottom. He looked around the classroom, but everyone was eating their own food. Carlos decided to solve the mystery. First, he checked the coat closet where the lunch boxes were kept. On the floor, he noticed a trail of tiny crumbs leading to the window. Next to the window sat the class hamster's cage. The cage door was slightly open, and the hamster was nowhere to be seen. Carlos followed the crumbs behind the bookshelf. There was the hamster, sleeping on a pile of bread. Everyone laughed, and Carlos's friends shared their lunches with him. After that, the teacher made sure the cage was always locked.",
+  "word_count": 126,
+  "ar_min": 3.8,
+  "ar_max": 4.2,
+  "model_a": 3.96,
+  "wps": 10.5,
+  "cov95": 2.81
+ },
+ {
+  "level": 4,
+  "title": "How Volcanoes Form",
+  "keywords": [
+   "화산",
+   "지구",
+   "용암"
+  ],
+  "content": "Deep under the ground, it is so hot that some rock melts. This melted rock is called magma. Magma is lighter than the solid rock around it, so it slowly rises. Sometimes it collects in a large pocket under the ground. Over time, more and more magma pushes up from below. At last, it breaks through cracks in the top of the Earth. Once magma reaches the outside, it is called lava. Lava is hotter than an oven and glows bright orange or red. As it cools, it turns into new rock. Over many years, the cooled lava and ash pile up. Little by little, they form a mountain. That mountain is a volcano.",
+  "word_count": 114,
+  "ar_min": 3.6,
+  "ar_max": 4.0,
+  "model_a": 3.79,
+  "wps": 9.5,
+  "cov95": 2.89
+ },
+ {
+  "level": 4,
+  "title": "The Class Garden Project",
+  "keywords": [
+   "학급텃밭",
+   "협동",
+   "식물"
+  ],
+  "content": "In the spring, Ms. Lee's class decided to turn an empty corner of the playground into a garden. The students made a plan together. Some measured the space, and others made a list of plants that would grow well in their town. A local store gave them soil and seeds for free. Every Friday afternoon, the class worked in the garden. They pulled weeds, watered the plants, and wrote notes about how much each plant had grown. Not everything went well. Rabbits ate most of the lettuce, so the students built a small fence. By June, they had grown peppers, beans, and sunflowers taller than their teacher. They shared the vegetables with the school kitchen, and everyone tasted their hard work at lunch.",
+  "word_count": 123,
+  "ar_min": 4.0,
+  "ar_max": 4.4,
+  "model_a": 4.21,
+  "wps": 12.3,
+  "cov95": 2.67
+ },
+ {
+  "level": 4,
+  "title": "Amelia's First Flight",
+  "keywords": [
+   "비행",
+   "용기",
+   "여행"
+  ],
+  "content": "Amelia had never been on an airplane before, and her stomach felt tight as she found her seat. She sat by the window and watched workers loading suitcases onto a moving belt. When the engines started, the whole plane began to shake. Amelia held her mother's hand as tightly as she could. The plane raced down the runway faster and faster. Suddenly, the ground dropped away beneath them. Amelia looked outside and gasped. The houses looked like toys, and the cars were as small as ants. Soon the plane rose above the clouds, which looked like a soft white blanket. A flight attendant brought her a cup of juice. By the time they landed, Amelia was already asking when they could fly again.",
+  "word_count": 123,
+  "ar_min": 4.1,
+  "ar_max": 4.5,
+  "model_a": 4.32,
+  "wps": 11.2,
+  "cov95": 3.02
+ },
+ {
+  "level": 4,
+  "title": "Animals in Winter",
+  "keywords": [
+   "동물",
+   "겨울",
+   "겨울잠"
+  ],
+  "content": "Winter can be a hard time for animals. Food is difficult to find, and the weather is very cold. Different animals deal with winter in different ways. Some animals, like many birds, travel to warmer places. This long trip is called migration. Other animals, such as bears and some bats, go into a deep sleep. Their hearts beat slowly, and they use the fat stored in their bodies for energy. Squirrels stay awake, but they spend the fall burying nuts so they will have food later. Some animals even change color. The snowshoe hare grows white fur in winter so it can hide in the snow. When spring comes, its fur turns brown again to match the ground.",
+  "word_count": 118,
+  "ar_min": 3.9,
+  "ar_max": 4.3,
+  "model_a": 4.07,
+  "wps": 10.7,
+  "cov95": 2.88
+ },
+ {
+  "level": 4,
+  "title": "The Lost Map",
+  "keywords": [
+   "지도",
+   "모험",
+   "보물"
+  ],
+  "content": "While cleaning her grandmother's attic, Nora found an old wooden box under some blankets. Inside was a folded piece of paper that was yellow with age. When she carefully opened it, she saw a map of the neighborhood. Someone had drawn a large X near the old oak tree in the park. Nora showed the map to her grandmother, who smiled. She said she had drawn it when she was a girl. She and her best friend had buried a small metal box there. Nora and her grandmother walked to the park with a shovel. After digging for a while, they hit something hard. Inside the old box were marbles, a ribbon, and a letter from long ago.",
+  "word_count": 118,
+  "ar_min": 4.0,
+  "ar_max": 4.4,
+  "model_a": 4.19,
+  "wps": 11.8,
+  "cov95": 2.75
+ },
+ {
+  "level": 4,
+  "title": "Recycling",
+  "keywords": [
+   "재활용",
+   "환경",
+   "쓰레기"
+  ],
+  "content": "Every day, people throw away a lot of trash. Much of it is taken to large places where garbage is buried in the ground. These places take up a lot of space. Some trash can stay there for hundreds of years. Recycling is one way to help. When we recycle, old things are turned into new things. Paper can be made into new paper or boxes. Plastic bottles can be made into park benches or even clothes. Glass and metal cans can be melted and used again. At home, people can sort their trash into different bins. It is important to wash bottles and cans first. Small actions like these can make a big difference for our planet.",
+  "word_count": 118,
+  "ar_min": 3.5,
+  "ar_max": 3.9,
+  "model_a": 3.66,
+  "wps": 9.8,
+  "cov95": 2.67
+ },
+ {
+  "level": 4,
+  "title": "The Talent Show",
+  "keywords": [
+   "장기자랑",
+   "무대공포",
+   "용기"
+  ],
+  "content": "Ethan had been practicing his magic tricks for weeks. He could pull a coin from behind a person's ear and make a card disappear. But when he signed up for the school talent show, he started to worry. What if a trick went wrong in front of everyone? On the night of the show, Ethan waited behind the curtain. His hands felt cold and wet. When his name was called, he walked onto the stage and looked at the crowd. For a moment, he could not remember anything. Then he saw his little brother in the front row. He was giving Ethan a thumbs-up. Ethan took a deep breath and began. Every trick worked, and the crowd clapped loudly at the end.",
+  "word_count": 122,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.87,
+  "wps": 10.2,
+  "cov95": 2.81
+ },
+ {
+  "level": 4,
+  "title": "The Human Heart",
+  "keywords": [
+   "심장",
+   "몸",
+   "건강"
+  ],
+  "content": "Your heart is a muscle about the size of your fist. It sits in your chest, a little to the left of the middle. Its job is to pump blood through your body. Blood carries oxygen and food to every part of you. Your heart never takes a break. It beats about one hundred times a minute when you are resting. When you run or play hard, it beats even faster. That is because your muscles need more oxygen. You can feel your heartbeat by placing two fingers on the side of your neck. Exercise helps keep your heart strong. Eating healthy food and getting enough sleep are also good for your heart.",
+  "word_count": 113,
+  "ar_min": 3.8,
+  "ar_max": 4.2,
+  "model_a": 4.05,
+  "wps": 10.3,
+  "cov95": 2.96
+ },
+ {
+  "level": 4,
+  "title": "A Letter to Grandma",
+  "keywords": [
+   "편지",
+   "할머니",
+   "가족"
+  ],
+  "content": "Dear Grandma, I hope you are doing well. I miss you a lot since you moved to the city. This week was very exciting. On Tuesday, our class went to the science museum. We saw a real dinosaur skeleton that was taller than our school. I also touched a piece of rock that came from the moon. On Thursday, I finally learned how to swim without a float. My coach said I was improving quickly. Dad says we might visit you during winter break. I am already making a list of things I want to show you. Please tell me how your garden is doing and whether your cat still sleeps on the piano. Love, Jenny.",
+  "word_count": 116,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.91,
+  "wps": 9.7,
+  "cov95": 2.97
+ },
+ {
+  "level": 4,
+  "title": "Why We Have Seasons",
+  "keywords": [
+   "계절",
+   "지구",
+   "태양"
+  ],
+  "content": "Many people think that summer happens because the Earth is closer to the sun. But that is not the real reason. The Earth is tilted, which means it leans a little to one side. As the Earth travels around the sun each year, this tilt stays the same. For part of the year, the top half of the Earth leans toward the sun. Sunlight hits that part more directly, and the days are longer. This causes summer. Later in the year, the top half leans away from the sun. The sunlight is weaker, and the days are shorter. This causes winter. When it is summer in the north, it is winter in the south.",
+  "word_count": 114,
+  "ar_min": 3.8,
+  "ar_max": 4.2,
+  "model_a": 3.97,
+  "wps": 10.4,
+  "cov95": 2.86
+ },
+ {
+  "level": 4,
+  "title": "The Stray Cat",
+  "keywords": [
+   "길고양이",
+   "돌봄",
+   "책임"
+  ],
+  "content": "For several days, Priya noticed a thin gray cat sitting near the trash cans behind her apartment. It looked hungry, and one of its ears was torn. Priya asked her parents if she could help. Her mother agreed, but she said they had to be careful because the cat might be scared of people. Priya put out a small bowl of food and water every evening. At first, the cat waited until she went inside before eating. After a week, it let her sit nearby. After two weeks, it rubbed against her leg. Priya's family took the cat to an animal doctor, who checked its health. The doctor said it was a healthy young cat. Priya named him Smoke.",
+  "word_count": 119,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.94,
+  "wps": 10.8,
+  "cov95": 2.72
+ },
+ {
+  "level": 4,
+  "title": "The Wright Brothers",
+  "keywords": [
+   "라이트형제",
+   "비행기",
+   "발명"
+  ],
+  "content": "Orville and Wilbur Wright were brothers who dreamed of flying. As boys, they played with a toy helicopter their father gave them. When they grew up, they opened a bicycle shop in Ohio. They used the money from the shop to build flying machines. The brothers studied how birds moved their wings. They built gliders and tested them on windy hills. Many of their tests failed, but they did not give up. They kept making changes to their designs. On a cold morning in 1903, Orville flew their airplane for twelve seconds. It was the first powered flight in history. Today, millions of people fly around the world every day because of their hard work.",
+  "word_count": 115,
+  "ar_min": 3.8,
+  "ar_max": 4.2,
+  "model_a": 4.03,
+  "wps": 10.4,
+  "cov95": 2.92
+ },
+ {
+  "level": 4,
+  "title": "Max and the Science Test",
+  "keywords": [
+   "시험",
+   "공부",
+   "노력"
+  ],
+  "content": "Max had always found science difficult. When his teacher announced a big test on the solar system, he felt a knot in his stomach. That night, he told his older sister, Grace, that he was going to fail. Grace said that worrying would not help, but a plan might. Together, they made flash cards for each planet. On one side, Max wrote the planet's name. On the other side, he wrote three facts about it. Every evening after dinner, Grace quizzed him for fifteen minutes. Max also drew a large poster of the planets and hung it above his bed. By the end of the week, he could name all eight planets in order. When he got his test back, there was a big A at the top.",
+  "word_count": 128,
+  "ar_min": 4.1,
+  "ar_max": 4.5,
+  "model_a": 4.28,
+  "wps": 11.6,
+  "cov95": 2.88
+ },
+ {
+  "level": 4,
+  "title": "Ocean Tides",
+  "keywords": [
+   "밀물",
+   "썰물",
+   "바다"
+  ],
+  "content": "If you spend a day at the beach, you might notice that the water moves up and down the sand. At one time, the water covers most of the beach. A few hours later, it has pulled far back. These changes are called tides. Tides happen mostly because of the moon. The moon pulls on the oceans of the Earth. This pull makes the water rise a little on the side facing the moon. As the Earth turns, different beaches pass under this high water. That is why most beaches have two high tides and two low tides each day. At low tide, people can find crabs and snails in small pools. But they must leave before the water comes back.",
+  "word_count": 121,
+  "ar_min": 3.9,
+  "ar_max": 4.3,
+  "model_a": 4.12,
+  "wps": 11.0,
+  "cov95": 2.86
+ },
+ {
+  "level": 4,
+  "title": "The Soccer Tryouts",
+  "keywords": [
+   "축구",
+   "입단테스트",
+   "팀워크"
+  ],
+  "content": "Lily had waited all summer to try out for the soccer team. On the first day, she was surprised to see so many players. The coach asked everyone to run around the field. Then they practiced passing the ball in pairs. Lily was fast, but she kept trying to score by herself. She did not pass to anyone. Later, the coach pulled her aside. He told her that soccer was a team sport. The best players help others do well. The next day, Lily tried something different. When a player on her team was open, she passed the ball. Her team scored three goals, and two came from her passes. When the coach put up the list of players, Lily's name was near the top.",
+  "word_count": 125,
+  "ar_min": 3.5,
+  "ar_max": 3.9,
+  "model_a": 3.74,
+  "wps": 9.6,
+  "cov95": 2.82
+ },
+ {
+  "level": 4,
+  "title": "Honeybees and Their Hive",
+  "keywords": [
+   "꿀벌",
+   "벌집",
+   "곤충"
+  ],
+  "content": "A honeybee hive is like a busy city. Thousands of bees live and work together inside it. Each hive has one queen bee. Her main job is to lay eggs. Most of the other bees are workers. Young workers clean the hive and feed the baby bees. Older workers fly outside to visit flowers. They collect a sweet juice from the flowers and bring it back. Then they turn it into honey. The bees eat the honey during the winter. Bees also talk to each other in a surprising way. When a worker finds good flowers, it does a special dance. The dance tells the other bees which way to fly and how far to go.",
+  "word_count": 116,
+  "ar_min": 3.4,
+  "ar_max": 3.8,
+  "model_a": 3.57,
+  "wps": 8.9,
+  "cov95": 2.83
+ },
+ {
+  "level": 4,
+  "title": "The Old Lighthouse",
+  "keywords": [
+   "등대",
+   "바다",
+   "역사"
+  ],
+  "content": "On a small island near our town stands an old white lighthouse. More than a hundred years ago, a keeper lived inside it with his family. Every night, he climbed the stairs to the top and lit a large lamp. The light warned ships about the sharp rocks near the beach. During storms, the keeper stayed awake all night. He made sure the light never went out. Today, the lamp turns on by itself. Nobody lives in the lighthouse anymore. Last summer, my class took a boat to the island. We climbed more than one hundred steps to the top. From there, we could see our whole town. We could also see the ocean stretching all the way to the sky.",
+  "word_count": 121,
+  "ar_min": 3.5,
+  "ar_max": 3.9,
+  "model_a": 3.73,
+  "wps": 10.1,
+  "cov95": 2.68
+ },
+ {
+  "level": 4,
+  "title": "Saving Money",
+  "keywords": [
+   "저축",
+   "돈",
+   "목표"
+  ],
+  "content": "Zoe wanted a new bike, but it cost more money than she had ever saved. Her father suggested that she make a plan. First, Zoe counted the money in her piggy bank. She had twenty dollars. The bike cost one hundred dollars, so she needed eighty more. Zoe decided to earn money by doing extra chores for her neighbors. She walked Mrs. Kim's dog after school and helped Mr. Ford rake his leaves. She also stopped buying candy at the store. Every Sunday, she wrote down how much she had saved on a chart. Some weeks were slow, but she kept going. After three months, Zoe finally had enough. She was proud that she had bought the bike herself.",
+  "word_count": 119,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.85,
+  "wps": 9.9,
+  "cov95": 2.84
+ },
+ {
+  "level": 4,
+  "title": "Desert Animals",
+  "keywords": [
+   "사막",
+   "동물",
+   "적응"
+  ],
+  "content": "Deserts are some of the hottest and driest places on Earth. It might seem hard for animals to live there. But many animals have found ways to stay alive. Camels can travel for days without drinking water. They store fat in their humps. The fat gives them the strength they need when food is hard to find. Many desert animals, like foxes and snakes, sleep during the hot day. They come out at night when it is cooler. The fennec fox has very large ears that help it stay cool. Some lizards dig into the sand to get away from the sun. Desert plants help animals, too. A cactus holds water inside its thick stem. Some animals eat it to get water.",
+  "word_count": 122,
+  "ar_min": 3.6,
+  "ar_max": 4.0,
+  "model_a": 3.78,
+  "wps": 9.4,
+  "cov95": 2.91
+ },
+ {
+  "level": 4,
+  "title": "The Rainy Field Trip",
+  "keywords": [
+   "현장학습",
+   "비",
+   "계획변경"
+  ],
+  "content": "Mr. Brown's class had planned a trip to the zoo for weeks. But on the morning of the trip, heavy rain was pouring down. The students stared out the window. They were sure the trip would be canceled. Then Mr. Brown had an idea. He called the zoo and learned that some animal houses were inside buildings. The class put on their raincoats and climbed onto the bus. In the snake house, they watched a giant snake curl around a branch. In the fish house, they saw sharks swim past a glass wall. A zoo worker even let them touch a sea star. On the ride back to school, everyone agreed that the rainy day had turned into an adventure.",
+  "word_count": 120,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.86,
+  "wps": 10.9,
+  "cov95": 2.62
+ },
+ {
+  "level": 4,
+  "title": "How Bread Is Made",
+  "keywords": [
+   "빵",
+   "요리",
+   "효모"
+  ],
+  "content": "Bread is one of the oldest foods in the world. People have been making it for thousands of years. Most bread is made from flour, water, salt, and yeast. Yeast is a tiny living thing that makes bread rise. First, the baker mixes everything to make a sticky dough. Then the baker pushes and folds the dough again and again. This makes the bread soft. Next, the dough rests in a warm place for an hour or two. During this time, the yeast makes small bubbles of gas. The bubbles make the dough grow bigger. Finally, the baker shapes the dough into a loaf. It bakes in a hot oven until the top is brown and the kitchen smells wonderful.",
+  "word_count": 120,
+  "ar_min": 3.7,
+  "ar_max": 4.1,
+  "model_a": 3.92,
+  "wps": 10.0,
+  "cov95": 2.89
+ },
+ {
+  "level": 4,
+  "title": "The Robot Club",
+  "keywords": [
+   "로봇",
+   "동아리",
+   "문제해결"
+  ],
+  "content": "Every Wednesday after school, Kevin met with the robot club in the library. This year, the club was building a robot that could pick up blocks and stack them. For weeks, the robot's arm kept dropping the blocks. Kevin and his teammates tried different ideas. They changed the shape of the claw and added rubber to its fingers. Nothing seemed to work. One day, a quiet girl named Hana suggested they slow the arm down. She thought it was moving too quickly to hold on. The team tested her idea, and the robot stacked five blocks in a row. Everyone cheered. At the city contest in May, their robot won second place, and the team thanked Hana for her clever idea.",
+  "word_count": 121,
+  "ar_min": 3.9,
+  "ar_max": 4.3,
+  "model_a": 4.07,
+  "wps": 11.0,
+  "cov95": 2.81
+ }
+]
