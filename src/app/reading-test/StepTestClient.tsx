@@ -295,11 +295,31 @@ export default function StepTestClient({
       // 줄지만 반복 회피 로직이 돌아갈 만큼은 남음).
       const UPPER_RANGE = 0.3;
       const LOWER_RANGE = 0.4;
-      const { data: allPassages } = await supabase
+      // 레벨별 허용 단어 수: 낮은 레벨에 긴 지문, 높은 레벨에 짧은 지문이 나오지 않게 한다.
+      // 난이도 라벨(ar_min/ar_max)과 길이는 별개 축이라 출제 시점에 둘 다 건다.
+      // 근거·범위: docs/passage-leveling-theory-2026-11-09.md 7.2, 7.6 (scripts/wordlists/score_passages.py와 같은 값)
+      const LENGTH_BANDS: Record<number, [number, number]> = {
+        1: [20, 40],
+        2: [60, 100],
+        3: [90, 140],
+        4: [110, 170],
+      };
+      const band = LENGTH_BANDS[Math.round(lvl)];
+      let query = supabase
         .from("passages")
         .select("*")
         .gte("ar_max", lvl - LOWER_RANGE)
         .lte("ar_min", lvl + UPPER_RANGE);
+      if (band) query = query.gte("word_count", band[0]).lte("word_count", band[1]);
+      let { data: allPassages } = await query;
+      // 안전장치: 길이 조건으로 후보가 0개가 되면 빈 화면 대신 길이 조건 없이 다시 조회
+      if (band && (!allPassages || allPassages.length === 0)) {
+        ({ data: allPassages } = await supabase
+          .from("passages")
+          .select("*")
+          .gte("ar_max", lvl - LOWER_RANGE)
+          .lte("ar_min", lvl + UPPER_RANGE));
+      }
 
       if (allPassages && allPassages.length > 0) {
         // 3. 이미 풀어본 지문(content 기준)을 제외한 신규 지문만 우선 후보로
