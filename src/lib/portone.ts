@@ -102,9 +102,21 @@ export async function verifyPortOneWebhook(
   rawBody: string,
   headers: Record<string, string | string[] | undefined>
 ) {
-  const secret = process.env.PORTONE_WEBHOOK_SECRET;
-  if (!secret) {
+  // 포트원은 실연동/테스트 웹훅을 서로 다른 시크릿으로 서명한다. 단건은 실연동, 정기결제는 아직
+  // 테스트 채널인 기간처럼 두 모드가 함께 돌 수 있으므로 설정된 시크릿을 차례로 시도한다.
+  const secrets = [process.env.PORTONE_WEBHOOK_SECRET, process.env.PORTONE_WEBHOOK_SECRET_TEST].filter(
+    (s): s is string => !!s
+  );
+  if (secrets.length === 0) {
     throw new Error('포트원 웹훅 시크릿이 설정되지 않았습니다.');
   }
-  return Webhook.verify(secret, rawBody, headers);
+  let lastError: unknown;
+  for (const secret of secrets) {
+    try {
+      return await Webhook.verify(secret, rawBody, headers);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError;
 }
