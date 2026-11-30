@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { blobToPCM16kMono, pcmToWav } from "@/app/components/utilsAudio";
 import { supabase } from "@/lib/supabase-client";
+import { buildComprehensionComment } from "@/lib/comprehension-comment";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   BookOpen,
@@ -30,8 +31,8 @@ import {
  *
  * trust가 낮은 상태에서 speedAR이 textCenter보다 높으면 초과분을 trust만큼만 인정한다
  * (2026-08-09 재설계 이전의 "쉬운 지문을 빨리 읽으면 이해도와 무관하게 고득점" 버그가
- * 재발하지 않도록). speedAR이 textCenter보다 낮으면 기본적으로 속도를 그대로 신뢰하고,
- * trust가 낮을 때만 소폭 완화한다(느린 속도 자체는 신뢰도를 의심할 근거가 약함).
+ * 재발하지 않도록). speedAR이 textCenter보다 낮으면 속도를 그대로 신뢰한다.
+ * 마지막으로 이해도가 낮으면 두 경우 모두 AR을 직접 감점한다(MAX_COMPREHENSION_PENALTY).
  */
 
 // wpm↔AR 벤치마크 곡선의 앵커 포인트 (양방향 조회에 재사용)
@@ -71,12 +72,12 @@ const TRUST_HIGH = 95;
 // 않도록 최소한의 인정폭을 남겨둔다. 그렇지 않으면 "빠르고 정확하게 읽었지만 이해도만 낮은" 경우도
 // 지문을 아예 못 읽은 경우와 동일하게 취급되어 지나치게 가혹한 결과가 나온다.
 const MIN_TRUST = 0.25;
-// speedAR이 textCenter보다 낮을 때, trust가 낮은 경우 되돌아가는 폭의 상한(AR 절대값 기준 고정폭).
-// 실제 결과 데이터로 백테스트해보니 textCenter와의 "격차 비율"로 계산하면 지문이 학생 실력보다
-// 훨씬 어려울 때(예: 실력은 AR1.6대인데 지문이 AR8.6대) 그 격차의 30%가 그대로 반영돼 결과가
-// 비상식적으로 튀는 문제가 있었다(1.65 → 3.74). 격차와 무관한 고정폭으로 바꿔서, 아무리 신뢰도가
-// 낮아도 "약간의 배려" 이상으로는 위로 튀지 않게 막는다.
-const MAX_BELOW_LIFT = 0.3;
+// 이해도 감점 최대폭(AR 절대값). 이해도 95% 이상이면 0, 50% 이하이면 최대폭을 선형으로 깎는다
+// (comprehensionTrust와 같은 램프). 2026-11-30 도입 — 이전엔 이해도가 trust로만 쓰여 AR을
+// "지문 레벨 쪽으로 끌어당길" 뿐 깎지는 못했고, speedAR < textCenter 구간에선 오히려
+// 이해도가 낮을수록 +0.3×(1−trust) 배려분이 커져 AR이 올라가는 역전이 있었다
+// (예: 이해도 0 → 2.73, 같은 조건 이해도 100 → 2.64). 그 배려분(MAX_BELOW_LIFT)은 제거.
+const MAX_COMPREHENSION_PENALTY = 0.5;
 // 판정 라벨 하드 게이트(Betts 좌절 기준: 정확도 <90%, 이해도 <50%). 정확도는 아이 음성
 // STT 오인식 여유분을 두고 85로 완화. AR 수치에는 영향 없고 reading_level 라벨에만 적용.
 const FRUSTRATION_ACCURACY = 85;
@@ -121,12 +122,14 @@ function calculateFinalAR(
     // 속도가 지문 난이도를 앞질렀을 때 — 초과분은 trust만큼만 인정
     baseAR = textCenter + (speedAR - textCenter) * trust;
   } else {
-    // 속도가 지문 난이도에 못 미칠 때 — 기본은 속도를 그대로 신뢰, trust가 낮을 때만 고정폭만큼만
-    // 위로 배려하되 textCenter는 절대 넘지 않는다(지문 자체보다 더 쉬웠다고 인정할 순 없으므로)
-    baseAR = Math.min(speedAR + MAX_BELOW_LIFT * (1 - trust), textCenter);
+    // 속도가 지문 난이도에 못 미칠 때 — 속도를 그대로 신뢰
+    baseAR = speedAR;
   }
 
-  const finalAR = Math.max(0.5, Math.min(5.0, baseAR));
+  // 이해도 감점 — 두 분기 공통. 이해를 못 했으면 지문 레벨/속도 레벨 아래로 내려간다.
+  const comprehensionPenalty = MAX_COMPREHENSION_PENALTY * (1 - comprehensionTrust);
+
+  const finalAR = Math.max(0.5, Math.min(5.0, baseAR - comprehensionPenalty));
   // 판정 라벨 하드 게이트: 정확도/이해도가 무너졌으면 AR 수치와 무관하게 "좌절"로 판정한다.
   // trust가 MIN_TRUST에 걸리면 finalAR이 지문 중심값(textCenter)으로 수렴해 자동으로
   // "instructional"이 나오던 문제(예: 정확도 41%·이해도 20%인데 적정 수준 판정) 방지.
@@ -594,10 +597,10 @@ export default function StepTestClient({
       try {
         compData = JSON.parse(text);
       } catch (e) {
-        compData = { score: 0, summary: "분석 결과를 불러오지 못했습니다." };
+        compData = { score: 0, summary: "분석 결과를 불러오지 못했습니다.", failed: true };
       }
     } else {
-      compData = { score: 0, summary: "이해도 분석에 실패했습니다." };
+      compData = { score: 0, summary: "이해도 분석에 실패했습니다.", failed: true };
     }
 
     const baseScore = compData.score || 0;
@@ -608,8 +611,9 @@ export default function StepTestClient({
     const recallWordCount = recallWords.length;
 
     let finalScore = baseScore;
+    const noRecall = recallWordCount < 3 && recallText.length < 5;
 
-    if (recallWordCount < 3 && recallText.length < 5) {
+    if (noRecall) {
       finalScore = 0; // 녹음이 미진행된 경우
     } else if (recallWordCount < 5) {
       finalScore = Math.max(baseScore * 0.8, 50); // 짧게 핵심만 말한 경우 최소점 보장
@@ -620,6 +624,15 @@ export default function StepTestClient({
     }
 
     const comprehensionScore = Math.min(100, Math.round(finalScore));
+
+    // 코멘트의 전체 평가 문장은 위에서 보정까지 끝난 "최종" 점수 구간으로 붙인다
+    // (서버 점수 기준이면 짧은 답변 보정 등으로 화면 점수와 어긋날 수 있음).
+    // 분석 자체가 실패했으면 실패 메시지를 그대로 보여준다.
+    const aiComment = compData.failed
+      ? compData.summary
+      : noRecall
+      ? "다시 말하기 내용이 인식되지 않아 이해도를 평가하지 못했습니다."
+      : buildComprehensionComment(comprehensionScore, compData.summary);
 
     // ---------------- AR 및 최종 지표 계산 ----------------
     // 지문 자체의 난이도(ar_min/ar_max)가 없는 예외 케이스 방어: 선택한 목표 레벨 ±0.5로 대체
@@ -685,7 +698,7 @@ export default function StepTestClient({
           bad_pronunciations: badPronunciations,
           wrong_words: missedWords,
           ai_score: compData.score ?? 0,
-          ai_comment: compData.summary ?? "분석 결과 없음",
+          ai_comment: aiComment || "분석 결과 없음",
           recall_text: recallText,
         },
       ])
@@ -754,7 +767,7 @@ export default function StepTestClient({
       spokenWordCount: correctWordCount,
       originalWordCount,
       readingCoverage,
-      ai_comment: compData.summary,
+      ai_comment: aiComment,
       wrong_words: missedWords,
       badPronunciations: badPronunciations,
       endingDrops: endingDrops,

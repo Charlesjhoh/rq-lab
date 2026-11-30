@@ -144,7 +144,11 @@ Return JSON in this format:
 Rules:
 - good: what the student understood
 - bad: what is missing
-- summary: short level description
+- summary: ONE short Korean sentence stating concretely which events/details the
+  student recalled and which key events are missing. Do NOT state an overall
+  verdict or level (e.g. "잘 이해했다", "주요 아이디어는 이해했지만", "이해도가 낮다") —
+  the overall verdict is attached separately from the score. Use polite
+  "~했습니다" style.
 - If recall is too short, score must be 0
 - All text must be in Korean
 `
@@ -181,7 +185,8 @@ Rules:
         score: 0,
         good: [],
         bad: [],
-        summary: "분석 실패"
+        summary: "이해도 분석에 실패했습니다.",
+        failed: true,
       });
     }
     const rawScore =
@@ -208,7 +213,8 @@ Rules:
       score: 0,
       good: [],
       bad: [],
-      summary: "서버 오류",
+      summary: "이해도 분석 중 서버 오류가 발생했습니다.",
+      failed: true,
     });
   }
 }
