@@ -697,6 +697,10 @@ export async function POST(req: NextRequest) {
       endingDrops: uniqueEndingDrops,
       substitutions: uniqueSubstitutions,
       insertions: uniqueInsertions,
+      // 점수(WPM/정확도/커버리지) 계산용 — 원문 토큰 기준으로 정확히 읽은 단어 수.
+      // wrongWords는 화면 표시용으로 중복 제거된 "단어 종류" 목록이라 개수를 세면 안 된다
+      // (her ×7처럼 반복 단어를 놓치면 1개로만 잡혀 정답 수가 크게 부풀려졌던 버그).
+      correctWordCount: correctReadCount,
       wrongWords: uniqueWrong,
       missedWords: uniqueMissed,
       durationSec,

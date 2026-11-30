@@ -77,6 +77,10 @@ const MIN_TRUST = 0.25;
 // 비상식적으로 튀는 문제가 있었다(1.65 → 3.74). 격차와 무관한 고정폭으로 바꿔서, 아무리 신뢰도가
 // 낮아도 "약간의 배려" 이상으로는 위로 튀지 않게 막는다.
 const MAX_BELOW_LIFT = 0.3;
+// 판정 라벨 하드 게이트(Betts 좌절 기준: 정확도 <90%, 이해도 <50%). 정확도는 아이 음성
+// STT 오인식 여유분을 두고 85로 완화. AR 수치에는 영향 없고 reading_level 라벨에만 적용.
+const FRUSTRATION_ACCURACY = 85;
+const FRUSTRATION_COMPREHENSION = 50;
 
 type ReadingLevel = "frustration" | "instructional" | "independent";
 
@@ -123,8 +127,18 @@ function calculateFinalAR(
   }
 
   const finalAR = Math.max(0.5, Math.min(5.0, baseAR));
+  // 판정 라벨 하드 게이트: 정확도/이해도가 무너졌으면 AR 수치와 무관하게 "좌절"로 판정한다.
+  // trust가 MIN_TRUST에 걸리면 finalAR이 지문 중심값(textCenter)으로 수렴해 자동으로
+  // "instructional"이 나오던 문제(예: 정확도 41%·이해도 20%인데 적정 수준 판정) 방지.
+  // AR 수치 자체는 MIN_TRUST 배려(가혹함 완화)를 그대로 유지하고 라벨만 바로잡는다.
+  const collapsed =
+    accuracy < FRUSTRATION_ACCURACY || comprehension < FRUSTRATION_COMPREHENSION;
   const level: ReadingLevel =
-    finalAR < arMin ? "frustration" : finalAR > arMax ? "independent" : "instructional";
+    collapsed || finalAR < arMin
+      ? "frustration"
+      : finalAR > arMax
+      ? "independent"
+      : "instructional";
 
   return { finalAR, level };
 }
@@ -525,18 +539,29 @@ export default function StepTestClient({
     // 원문에 없는데 끼워 읽은 단어(2차 패스 전용): [{ word, before }]
     const insertions = pronunData.insertions || [];
 
-    // 🔥 [보정 1]: 실제 일치 단어 수 기반의 정밀 WPM 산출
-    const correctWordCount = Math.max(0, originalWordCount - wrongWords.length);
+    // 실제 일치 단어 수(원문 토큰 기준) 기반 WPM/커버리지/정확도.
+    // wrongWords.length로 빼면 안 된다 — 서버가 화면 표시용으로 중복 제거한 "단어 종류" 목록이라,
+    // 반복 단어(her, the 등)를 여러 번 놓쳐도 1개로만 잡혀 정답 수가 크게 부풀려진다
+    // (2026-11-27: 실제 7단어만 인식됐는데 39단어로 계산돼 WPM 103/정확도 41%로 나왔던 버그).
+    // 구버전 서버 응답 대비 폴백만 남긴다.
+    const correctWordCount = Math.min(
+      originalWordCount,
+      Math.max(
+        0,
+        typeof pronunData.correctWordCount === "number"
+          ? pronunData.correctWordCount
+          : originalWordCount - wrongWords.length
+      )
+    );
     const wpm = Math.min(250, Math.round((correctWordCount / durationSec) * 60));
     const readingCoverage = Math.min(1, correctWordCount / originalWordCount);
 
-    // 🔥 [보정 2]: 단어 일치 비율 기반 읽기 정확도 (49% 오류 차단)
-    const calculatedWordAccuracy = Math.max(
+    // 읽기 정확도 = 원문 토큰 대비 정확히 읽은 비율. 서버 값과 동일한 기준이므로 그대로 쓴다
+    // (예전엔 부풀려진 클라이언트 값과 max()를 취해 서버의 올바른 값이 버려졌다).
+    const accuracy = Math.max(
       0,
-      Math.round((correctWordCount / originalWordCount) * 100)
+      Math.min(100, Math.round((correctWordCount / originalWordCount) * 100))
     );
-    const rawSttAccuracy = pronunData.accuracy ?? 100;
-    const accuracy = Math.max(calculatedWordAccuracy, Math.round(rawSttAccuracy));
 
     const pronunciationAccuracy = Math.round(
       pronunData.pronunciationAccuracy || accuracy
