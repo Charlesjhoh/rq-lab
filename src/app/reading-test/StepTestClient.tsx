@@ -613,10 +613,11 @@ export default function StepTestClient({
     let finalScore = baseScore;
     const noRecall = recallWordCount < 3 && recallText.length < 5;
 
+    // 녹음이 미진행된 경우만 0점. (예전엔 4단어 이하면 max(점수×0.8, 50)으로 보정했는데,
+    // 짧은 지문을 짧게 정확히 말한 답변은 20% 깎고 엉뚱한 답변은 50점을 보장하는 역효과라 제거.
+    // 이해도 채점 자체가 핵심 사건 전달 비율 기반이라 길이 보정이 필요 없다.)
     if (noRecall) {
-      finalScore = 0; // 녹음이 미진행된 경우
-    } else if (recallWordCount < 5) {
-      finalScore = Math.max(baseScore * 0.8, 50); // 짧게 핵심만 말한 경우 최소점 보장
+      finalScore = 0;
     }
 
     if (isNaN(finalScore)) {
