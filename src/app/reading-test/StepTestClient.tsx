@@ -82,6 +82,17 @@ const MAX_COMPREHENSION_PENALTY = 0.5;
 // STT 오인식 여유분을 두고 85로 완화. AR 수치에는 영향 없고 reading_level 라벨에만 적용.
 const FRUSTRATION_ACCURACY = 85;
 const FRUSTRATION_COMPREHENSION = 50;
+// "지문 통과" 기준. 2026-12-01 도입. Betts 독립 기준은 정확도 95%+, 이해도 90%+지만
+// 아이 음성 STT 오인식 여유로 정확도는 90으로 완화(좌절 기준을 90→85로 완화한 것과 같은 취지;
+// 33단어 중 2단어 오인식만으로 94%가 되어 통과를 놓치던 사례).
+// 이 기준을 넘으면 (1) AR이 그 지문 하한(ar_min) 아래로 내려가지 않고 (2) 라벨이 independent.
+// 이전엔 라벨도 "finalAR vs 지문 범위"로 정해져 속도가 느리면 정확도·이해도 100%여도
+// 좌절이 나왔다(예: AR3.4~3.8 지문 98wpm·100/100 → AR 2.45 좌절).
+const MASTERY_ACCURACY = 90;
+const MASTERY_COMPREHENSION = 90;
+// 지문 상한 위로 인정하는 최대폭. 30단어짜리 쉬운 지문을 전력 질주한 속도만으로
+// 2~3단계 위 레벨을 추정하지 않도록 제한(예: AR1.7~2.1 지문 174wpm → 4.42).
+const MAX_ABOVE_TEXT = 0.7;
 
 type ReadingLevel = "frustration" | "instructional" | "independent";
 
@@ -129,19 +140,23 @@ function calculateFinalAR(
   // 이해도 감점 — 두 분기 공통. 이해를 못 했으면 지문 레벨/속도 레벨 아래로 내려간다.
   const comprehensionPenalty = MAX_COMPREHENSION_PENALTY * (1 - comprehensionTrust);
 
-  const finalAR = Math.max(0.5, Math.min(5.0, baseAR - comprehensionPenalty));
-  // 판정 라벨 하드 게이트: 정확도/이해도가 무너졌으면 AR 수치와 무관하게 "좌절"로 판정한다.
-  // trust가 MIN_TRUST에 걸리면 finalAR이 지문 중심값(textCenter)으로 수렴해 자동으로
-  // "instructional"이 나오던 문제(예: 정확도 41%·이해도 20%인데 적정 수준 판정) 방지.
-  // AR 수치 자체는 MIN_TRUST 배려(가혹함 완화)를 그대로 유지하고 라벨만 바로잡는다.
+  const mastered = accuracy >= MASTERY_ACCURACY && comprehension >= MASTERY_COMPREHENSION;
+  let ar = baseAR - comprehensionPenalty;
+  // 지문을 정확히 읽고 이해했다면 속도가 느려도 그 지문 레벨은 된다.
+  if (mastered) ar = Math.max(ar, arMin);
+  // 지문보다 훨씬 위 레벨은 이 지문 하나로 증명할 수 없다.
+  ar = Math.min(ar, arMax + MAX_ABOVE_TEXT);
+  const finalAR = Math.max(0.5, Math.min(5.0, ar));
+
+  // 판정 라벨은 Betts 기준(정확도·이해도)으로만 정한다. 속도는 AR 수치에만 반영.
+  // 좌절: 정확도 <85(STT 여유 반영) 또는 이해도 <50 / 독립: 정확도 90+ & 이해도 90+ / 나머지 적정.
   const collapsed =
     accuracy < FRUSTRATION_ACCURACY || comprehension < FRUSTRATION_COMPREHENSION;
-  const level: ReadingLevel =
-    collapsed || finalAR < arMin
-      ? "frustration"
-      : finalAR > arMax
-      ? "independent"
-      : "instructional";
+  const level: ReadingLevel = collapsed
+    ? "frustration"
+    : mastered
+    ? "independent"
+    : "instructional";
 
   return { finalAR, level };
 }
