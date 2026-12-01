@@ -68,15 +68,21 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 // trust 램프 구간 — 50%에서 신뢰도 0, 95%에서 신뢰도 1 (기존 Betts 기반 좌절/독립 경계값 재사용)
 const TRUST_LOW = 50;
 const TRUST_HIGH = 95;
+// 이해도 램프 상한은 90 — 체크리스트 채점(20 + 80×비율)은 사건 4개 지문에서 90 다음이 100이라,
+// 95를 상한으로 두면 "사건 하나 부분 전달"만으로도 신뢰도·감점이 붙었다(P3, 2026-12-01).
+const COMPREHENSION_TRUST_HIGH = 90;
 // trust 바닥값 — 정확도/이해도 중 하나가 완전히 무너져도(trust=0) 속도 신호를 100% 무시하지는
 // 않도록 최소한의 인정폭을 남겨둔다. 그렇지 않으면 "빠르고 정확하게 읽었지만 이해도만 낮은" 경우도
 // 지문을 아예 못 읽은 경우와 동일하게 취급되어 지나치게 가혹한 결과가 나온다.
 const MIN_TRUST = 0.25;
-// 이해도 감점 최대폭(AR 절대값). 이해도 95% 이상이면 0, 50% 이하이면 최대폭을 선형으로 깎는다
+// 이해도 감점 최대폭(AR 절대값). 이해도 90% 이상이면 0, 50% 이하이면 최대폭을 선형으로 깎는다
 // (comprehensionTrust와 같은 램프). 2026-11-30 도입 — 이전엔 이해도가 trust로만 쓰여 AR을
 // "지문 레벨 쪽으로 끌어당길" 뿐 깎지는 못했고, speedAR < textCenter 구간에선 오히려
 // 이해도가 낮을수록 +0.3×(1−trust) 배려분이 커져 AR이 올라가는 역전이 있었다
 // (예: 이해도 0 → 2.73, 같은 조건 이해도 100 → 2.64). 그 배려분(MAX_BELOW_LIFT)은 제거.
+// 2026-12-01(P3): 0.3으로 줄이는 안도 검토했으나 이해도 20~40인 기록까지 +0.2 올라가
+// 저이해도 감점 취지가 무너져 0.5 유지. 대신 램프 상한을 90으로 내려(COMPREHENSION_TRUST_HIGH)
+// 이해도 70~89 구간의 과한 2중 감점만 줄였다.
 const MAX_COMPREHENSION_PENALTY = 0.5;
 // 판정 라벨 하드 게이트(Betts 좌절 기준: 정확도 <90%, 이해도 <50%). 정확도는 아이 음성
 // STT 오인식 여유분을 두고 85로 완화. AR 수치에는 영향 없고 reading_level 라벨에만 적용.
@@ -95,6 +101,17 @@ const MASTERY_COMPREHENSION = 90;
 const MAX_ABOVE_TEXT = 0.7;
 
 type ReadingLevel = "frustration" | "instructional" | "independent";
+
+// 결과를 낼 수 있는 최소 읽기 비율. 예전엔 계산된 finalAR 기준이라 다시 말하기·채점이 다
+// 끝난 뒤에야 판정할 수 있었다. 지문 난이도 기준으로 바꿔 읽기 직후 바로 판정한다(P5).
+function minCoverageFor(arMin: number, arMax: number) {
+  const center = (arMin + arMax) / 2;
+  return center < 2 ? 0.2 : center < 3 ? 0.3 : 0.4;
+}
+
+type ReadingAnalysis =
+  | { ok: true; data: any }
+  | { ok: false; status: number; error?: string };
 
 // "AR1"~"AR4" 표기 <-> 레벨 선택 화면의 selectedLevel 값("1.0"~"4.0") 상호 변환용
 const LEVEL_TO_SELECT_VALUE: Record<"AR1" | "AR2" | "AR3" | "AR4", string> = {
@@ -122,7 +139,9 @@ function calculateFinalAR(
   const textCenter = (arMin + arMax) / 2;
 
   const accuracyTrust = clamp01((accuracy - TRUST_LOW) / (TRUST_HIGH - TRUST_LOW));
-  const comprehensionTrust = clamp01((comprehension - TRUST_LOW) / (TRUST_HIGH - TRUST_LOW));
+  const comprehensionTrust = clamp01(
+    (comprehension - TRUST_LOW) / (COMPREHENSION_TRUST_HIGH - TRUST_LOW)
+  );
   // 둘 다 받쳐줘야 신뢰도가 높아짐 — 하나라도 약하면 곱셈으로 확 낮아진다
   // (기존 "accuracy<90 OR comprehension<50" 하드 게이트의 정신을 연속값으로 계승).
   // 다만 곱셈이라 한쪽이 0이면 trust가 통째로 0이 되어버리는 걸 막기 위해 최소 바닥값은 둔다.
@@ -220,6 +239,10 @@ export default function StepTestClient({
   const recallChunksRef = useRef<Blob[]>([]);
   const readingStartRef = useRef<number | null>(null);
   const readingDurationSecRef = useRef<number | null>(null);
+  // 읽기 녹음이 끝나자마자 시작한 /api/pronun 분석. 다시 말하기 전에 커버리지를 확인하고(P5),
+  // 최종 제출 때 같은 결과를 재사용한다(중복 호출 없음).
+  const readingAnalysisRef = useRef<Promise<ReadingAnalysis> | null>(null);
+  const [readingCheck, setReadingCheck] = useState<"checking" | "ok">("ok");
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [lastPassageId, setLastPassageId] = useState<number | null>(null);
   const [passageReloadKey, setPassageReloadKey] = useState(0);
@@ -393,8 +416,100 @@ export default function StepTestClient({
     return () => clearTimeout(timer);
   }, [phase, countdown]);
 
+  /* ---------------- 읽기 분석 (/api/pronun) ---------------- */
+  const requestReadingAnalysis = async (blob: Blob, refText: string): Promise<ReadingAnalysis> => {
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const session = sessionData.session;
+      const pcmBytes = await blobToPCM16kMono(blob);
+      const formData = new FormData();
+      formData.append("audio", new Blob([new Uint8Array(pcmBytes)]));
+      formData.append("text", refText);
+      if (session?.user) formData.append("user_id", session.user.id);
+
+      const res = await fetch("/api/pronun", {
+        method: "POST",
+        headers: session?.access_token
+          ? { Authorization: `Bearer ${session.access_token}` }
+          : undefined,
+        body: formData,
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        return { ok: false, status: res.status, error: errData.error };
+      }
+      return { ok: true, data: await res.json() };
+    } catch (e) {
+      console.error("발음 분석 요청 실패:", e);
+      return { ok: false, status: 0 };
+    }
+  };
+
+  const handleReadingAnalysisError = (a: { status: number; error?: string }) => {
+    readingAnalysisRef.current = null;
+    setReadingCheck("ok");
+    setRecallPhase("idle");
+    if (a.status === 403) {
+      // 사전 체크(ready 화면 진입 시)를 통과한 뒤 자정을 넘겼거나 다른 탭에서 테스트를
+      // 더 본 경우의 마지막 안전장치 — ready 화면의 차단 패널로 돌려보낸다.
+      setEligibility({ allowed: false, reason: a.error });
+    } else {
+      alert(a.error || "발음 분석 실패");
+    }
+    setPhase("ready");
+  };
+
+  // 읽기 시간: 녹음 시작~정지(wall-clock)에서 첫 발화 전 무음과 마지막 단어 뒤 무음을 뺀다.
+  // wall-clock을 못 구했을 때의 서버 값(발화 구간 합)은 이미 무음이 빠져 있어 그대로 쓴다.
+  const getReadingDurationSec = (d: any) => {
+    const wall = readingDurationSecRef.current;
+    if (wall == null) return Math.max(1, d.durationSec ?? 1);
+    return Math.max(1, wall - (d.leadingSilenceSec ?? 0) - (d.trailingSilenceSec ?? 0));
+  };
+
+  const passageRange = () => {
+    const fallbackCenter = selectedLevel ? parseFloat(selectedLevel) : 1.0;
+    return {
+      arMin: passage?.ar_min ?? fallbackCenter - 0.5,
+      arMax: passage?.ar_max ?? fallbackCenter + 0.5,
+    };
+  };
+
+  // 읽기 직후 분석을 시작하고, 커버리지가 모자라면 다시 말하기 전에 돌려보낸다(P5).
+  // 예전엔 다시 말하기 녹음 + GPT 채점까지 다 끝난 뒤에야 "읽기가 충분하지 않음"이 떠서
+  // 아이가 두 단계를 모두 다시 해야 했다.
+  const startReadingCheck = (blob: Blob) => {
+    if (!passage?.content) return;
+    const refText: string = passage.content;
+    const p = requestReadingAnalysis(blob, refText);
+    readingAnalysisRef.current = p;
+    setReadingCheck("checking");
+    p.then((a) => {
+      if (readingAnalysisRef.current !== p) return; // 그 사이 새 테스트 시작됨
+      if (!a.ok) {
+        handleReadingAnalysisError(a);
+        return;
+      }
+      const total = refText.trim().split(/\s+/).length;
+      const correct =
+        typeof a.data.correctWordCount === "number"
+          ? a.data.correctWordCount
+          : total - (a.data.wrongWords?.length ?? 0);
+      const { arMin, arMax } = passageRange();
+      if (Math.min(1, correct / total) < minCoverageFor(arMin, arMax)) {
+        readingAnalysisRef.current = null;
+        setReadingCheck("ok");
+        alert("읽기가 충분하지 않아 결과를 계산할 수 없습니다. 지문을 다시 읽어 주세요.");
+        setPhase("ready");
+        return;
+      }
+      setReadingCheck("ok");
+    });
+  };
+
   /* ---------------- 읽기 녹음 ---------------- */
   const startReadingRecording = async () => {
+    readingAnalysisRef.current = null;
     setPhase("reading");
 
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -417,6 +532,7 @@ export default function StepTestClient({
       const blob = new Blob(chunks, { type: "audio/webm" });
       setAudioBlob(blob);
       stream.getTracks().forEach((t) => t.stop());
+      startReadingCheck(blob);
       setPhase("recall");
     };
 
@@ -503,45 +619,23 @@ export default function StepTestClient({
     const originalWords = refText.trim().split(/\s+/);
     const originalWordCount = originalWords.length;
 
-    // ---------------- 발음 평가 API 호출 ----------------
-    const pcmBytes = await blobToPCM16kMono(audioBlobParam);
-    const formData = new FormData();
-    formData.append("audio", new Blob([new Uint8Array(pcmBytes)]));
-    formData.append("text", refText);
-    formData.append("user_id", currentUser.id);
-
-    const pronunRes = await fetch("/api/pronun", {
-      method: "POST",
-      headers: sessionData.session?.access_token
-        ? { Authorization: `Bearer ${sessionData.session.access_token}` }
-        : undefined,
-      body: formData,
-    });
-
-    if (!pronunRes.ok) {
-      const errData = await pronunRes.json().catch(() => ({}));
-      if (pronunRes.status === 403) {
-        // 사전 체크(ready 화면 진입 시)를 통과한 뒤 자정을 넘겼거나 다른 탭에서 테스트를
-        // 더 본 경우의 마지막 안전장치 — alert만 띄우고 방치하면 결과 없이 멈춘 화면에
-        // 갇히므로, ready 화면의 차단 패널로 돌려보낸다.
-        setEligibility({ allowed: false, reason: errData.error });
-        setRecallPhase("idle");
-        setPhase("ready");
-        return;
-      }
-      alert(errData.error || "발음 분석 실패");
+    // ---------------- 발음 평가 결과 ----------------
+    // 읽기 녹음이 끝나자마자 시작해 둔 분석(P5)을 재사용한다. 없으면(예외 경로) 지금 요청.
+    const analysis = await (readingAnalysisRef.current ?? requestReadingAnalysis(audioBlobParam, refText));
+    if (!analysis.ok) {
+      handleReadingAnalysisError(analysis);
       return;
     }
-
-    const pronunData = await pronunRes.json();
+    const pronunData = analysis.data;
     // 서버 durationSec은 Azure가 인식한 발화 구간 길이만 합산해서, 단어 사이 의도적인
     // 정적/쉬는 시간이 통째로 빠져 WPM이 부풀려진다. 녹음 시작~종료 실제 경과 시간(클라이언트
     // wall-clock)을 우선 쓰고, 어떤 이유로든 못 구했을 때만 서버 값으로 대체한다.
     // 다만 "카운트다운이 끝나고 녹음은 시작됐는데 아이가 첫 단어를 말하기 전까지의 무음"은
     // 읽기 속도와 무관하므로, 서버가 Azure의 첫 인식 결과 offset으로 계산해 준 leadingSilenceSec
     // 만큼만 wall-clock에서 덜어낸다(중간 쉬는 시간은 여전히 그대로 반영됨).
-    const rawDurationSec = readingDurationSecRef.current ?? pronunData.durationSec ?? 1;
-    const durationSec = Math.max(1, rawDurationSec - (pronunData.leadingSilenceSec ?? 0));
+    // 마지막 단어 뒤 "정지" 버튼을 누르기까지의 무음(trailingSilenceSec)도 같은 이유로 뺀다 —
+    // 30단어 지문은 13초 남짓이라 1~2초 지연만으로 WPM이 10% 넘게 깎였다(P4, 2026-12-01).
+    const durationSec = getReadingDurationSec(pronunData);
     const recognizedText = pronunData.recognizedText || "";
     // wrongWords는 못다 읽은 뒷부분까지 포함된 전체 목록 — 점수(WPM/커버리지/정확도) 계산에는
     // 이 값을 그대로 써야 안 읽은 만큼 정확히 감점된다. missedWords는 "실제로 시도했지만 놓친
@@ -658,12 +752,8 @@ export default function StepTestClient({
 
     const { finalAR, level: readingLevel } = calculateFinalAR(arMin, arMax, wpm, accuracy, comprehensionScore);
 
-    let minCoverage = 0.3;
-    if (finalAR < 2) minCoverage = 0.2;
-    else if (finalAR < 3) minCoverage = 0.3;
-    else minCoverage = 0.4;
-
-    if (readingCoverage < minCoverage) {
+    // 커버리지 게이트는 읽기 직후(다시 말하기 전)에 이미 확인한다(P5). 여기는 안전장치.
+    if (readingCoverage < minCoverageFor(arMin, arMax)) {
       alert("읽기가 충분하지 않아 결과를 계산할 수 없습니다.");
       setPhase("ready");
       return;
@@ -984,7 +1074,14 @@ export default function StepTestClient({
             </div>
 
             <div className="flex flex-wrap gap-3 px-6 py-8 sm:px-10">
-              {recallPhase === "idle" && (
+              {recallPhase === "idle" && readingCheck === "checking" && (
+                <p className="flex items-center gap-2 text-sm font-medium text-slate-600">
+                  <Sparkles className="h-4 w-4 animate-pulse text-indigo-500" aria-hidden={true} />
+                  읽기 확인 중...
+                </p>
+              )}
+
+              {recallPhase === "idle" && readingCheck === "ok" && (
                 <button
                   onClick={startRecallRecording}
                   className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"

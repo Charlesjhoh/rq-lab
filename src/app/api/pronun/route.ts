@@ -187,6 +187,9 @@ export async function POST(req: NextRequest) {
     // 소요시간에서 이 값만 빼면, 읽는 도중의 의도적인 쉬는 시간(WPM에 반영되어야 함)은
     // 그대로 두면서 "카운트다운 끝나고 멍하니 있던 시간"만 걷어낼 수 있다.
     let leadingSilenceTicks: number | null = null;
+    // 마지막 발화 구간이 끝난 시점(스트림 시작 기준). 녹음 길이 − 이 값 = 마지막 단어 뒤
+    // "정지" 버튼을 누르기까지의 무음. 클라이언트가 wall-clock에서 함께 뺀다(P4, 2026-12-01).
+    let lastSpeechEndTicks = 0;
 
     let plainText = "";
 
@@ -297,6 +300,10 @@ export async function POST(req: NextRequest) {
 
           if (typeof e.result?.duration === "number") {
             totalDuration += e.result.duration;
+            lastSpeechEndTicks = Math.max(
+              lastSpeechEndTicks,
+              (e.result.offset ?? 0) + e.result.duration
+            );
           }
         }
       };
@@ -649,6 +656,12 @@ export async function POST(req: NextRequest) {
 
     const durationSec = Math.max(1, totalDuration / 10000000);
     const leadingSilenceSec = Math.max(0, (leadingSilenceTicks ?? 0) / 10000000);
+    // 업로드된 오디오는 16kHz·16bit·mono raw PCM → 길이 = 바이트 / 32000 초.
+    const audioSec = buffer.length / 32000;
+    const trailingSilenceSec =
+      lastSpeechEndTicks > 0
+        ? Math.max(0, audioSec - lastSpeechEndTicks / 10000000)
+        : 0;
 
     // ---------------- OpenAI 코멘트 생성 ----------------
     let pronunciationComment = "";
@@ -705,6 +718,7 @@ export async function POST(req: NextRequest) {
       missedWords: uniqueMissed,
       durationSec,
       leadingSilenceSec,
+      trailingSilenceSec,
       recognizedText: collectedText.trim(),
       plainRecognizedText: SECOND_PASS ? plainText.trim() : "",
     });
