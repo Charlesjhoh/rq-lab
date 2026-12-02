@@ -1064,20 +1064,29 @@ export default function StepTestClient({
         {phase === "recall" && (
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
             <div className="bg-gradient-to-br from-slate-900 to-slate-800 px-6 py-8 sm:px-10">
+              {/* 읽기 확인(P5) 중엔 "설명하세요"를 띄우지 않는다 — 버튼도 없는데 지시문이
+                  먼저 보여 아이가 바로 말하기 시작하는 오해가 있었다. */}
               <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-indigo-300">
                 <Brain className="h-4 w-4" aria-hidden={true} />
-                Recall
+                {readingCheck === "checking" ? "Checking" : "Recall"}
               </div>
               <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl text-balance">
-                방금 읽은 내용을 설명하세요
+                {readingCheck === "checking"
+                  ? "읽기를 확인하고 있어요"
+                  : "방금 읽은 내용을 설명하세요"}
               </h3>
+              {readingCheck === "checking" && (
+                <p className="mt-2 text-sm text-slate-300">
+                  잠시만 기다려 주세요. 확인이 끝나면 다음 단계를 알려드릴게요.
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-3 px-6 py-8 sm:px-10">
               {recallPhase === "idle" && readingCheck === "checking" && (
                 <p className="flex items-center gap-2 text-sm font-medium text-slate-600">
                   <Sparkles className="h-4 w-4 animate-pulse text-indigo-500" aria-hidden={true} />
-                  읽기 확인 중...
+                  확인 중...
                 </p>
               )}
 
