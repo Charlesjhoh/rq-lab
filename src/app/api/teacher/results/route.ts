@@ -2,23 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin, requireRole } from '@/lib/supabase-admin';
-
-async function getTeacherStudentIds(teacherId: string): Promise<string[]> {
-  const { data: classes } = await supabaseAdmin
-    .from('classes')
-    .select('id')
-    .eq('teacher_id', teacherId);
-
-  const classIds = (classes || []).map((c) => c.id);
-  if (classIds.length === 0) return [];
-
-  const { data: students } = await supabaseAdmin
-    .from('profiles')
-    .select('id')
-    .in('class_id', classIds);
-
-  return (students || []).map((s) => s.id);
-}
+import { getTeacherStudentIds } from '@/lib/teacher-access';
 
 export async function GET(req: NextRequest) {
   const auth = await requireRole(req.headers.get('Authorization'), ['teacher', 'manager']);

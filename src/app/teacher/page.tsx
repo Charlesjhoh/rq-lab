@@ -26,6 +26,8 @@ import {
   LockOpen,
 } from "lucide-react";
 import { pickReliableLatest } from "@/lib/reading-results";
+import ProgressComparison from "@/components/ProgressComparison";
+import { buildProgressReport, dueLabel, formatKstDate } from "@/lib/progress-report";
 
 // 타입 선언
 type Student = {
@@ -81,6 +83,14 @@ export default function TeacherPage() {
   const [loading, setLoading] = useState(true);
   const [students, setStudents] = useState<Student[]>([]);
   const [latestByProfileId, setLatestByProfileId] = useState<Record<string, ReadingResult | null>>({});
+  const [resultsByProfileId, setResultsByProfileId] = useState<Record<string, ReadingResult[]>>({});
+  const [reportSendInfo, setReportSendInfo] = useState<{
+    emailConfigured: boolean;
+    historyAvailable: boolean;
+    sends: { cycle: number; sent_to: string; created_at: string }[];
+  } | null>(null);
+  const [sendingReport, setSendingReport] = useState(false);
+  const [reportMessage, setReportMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
   const [results, setResults] = useState<ReadingResult[]>([]);
   const [keyword, setKeyword] = useState("");
@@ -187,6 +197,7 @@ export default function TeacherPage() {
         if (reliable) map[userId] = reliable;
       }
       setLatestByProfileId(map);
+      setResultsByProfileId(byUser);
     } catch (err) {
       console.error("Error loading all results:", err);
     }
@@ -226,7 +237,56 @@ export default function TeacherPage() {
 
     loadResults();
     loadCredits();
+    setReportMessage(null);
+    loadReportSendInfo(selectedProfileId);
   }, [selectedProfileId]);
+
+  const loadReportSendInfo = async (userId: string) => {
+    setReportSendInfo(null);
+    try {
+      const res = await authedFetch(`/api/teacher/progress-report?userId=${userId}`);
+      if (res.ok) setReportSendInfo(await res.json());
+    } catch (err) {
+      console.error("Error loading progress report info:", err);
+    }
+  };
+
+  // 4주 성장 비교 리포트를 학생 계정에 등록된 이메일로 발송
+  const sendProgressReport = async (force = false) => {
+    if (!selectedProfileId) return;
+    const student = students.find((s) => s.id === selectedProfileId);
+    if (!student?.email) {
+      setReportMessage({ ok: false, text: "이 학생 계정에 등록된 이메일이 없습니다." });
+      return;
+    }
+    if (!confirm(`${student.student_name || "학생"}의 4주 성장 비교 리포트를 ${student.email} 로 보낼까요?`)) return;
+
+    setSendingReport(true);
+    setReportMessage(null);
+    try {
+      const res = await authedFetch("/api/teacher/progress-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: selectedProfileId, force }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setReportMessage({ ok: true, text: `${data.sentTo} 로 발송했습니다.` });
+        loadReportSendInfo(selectedProfileId);
+      } else if (res.status === 409 && data.alreadySent) {
+        if (confirm(`${data.error} 다시 보낼까요?`)) {
+          setSendingReport(false);
+          return sendProgressReport(true);
+        }
+      } else {
+        setReportMessage({ ok: false, text: data.error || "발송에 실패했습니다." });
+      }
+    } catch (err) {
+      setReportMessage({ ok: false, text: (err as Error).message });
+    } finally {
+      setSendingReport(false);
+    }
+  };
 
   // 검색 필터 및 결과 없는 학생을 포함하여 정렬
   const filteredUsers = students.filter((u) =>
@@ -379,6 +439,19 @@ export default function TeacherPage() {
                             <meta.Icon className="h-3 w-3" aria-hidden={true} />
                             {meta.label}
                           </span>
+                          {(() => {
+                            const due = buildProgressReport(resultsByProfileId[u.id] || []).due;
+                            if (due.kind === "waiting") return null;
+                            return (
+                              <span
+                                className={`ml-1 mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                                  due.kind === "overdue" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-800"
+                                }`}
+                              >
+                                {dueLabel(due)}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </button>
                     );
@@ -455,6 +528,49 @@ export default function TeacherPage() {
                     </div>
                   )}
                 </div>
+
+                {/* 4주 성장 비교 리포트 (베타 약속: 4주 간격 테스트 결과 비교) */}
+                <ProgressComparison
+                  results={results}
+                  actions={
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        onClick={() => sendProgressReport()}
+                        disabled={
+                          sendingReport ||
+                          !reportSendInfo?.emailConfigured ||
+                          !selectedStudent?.email ||
+                          !buildProgressReport(results).latest
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                      >
+                        <Mail className="h-4 w-4" aria-hidden={true} />
+                        {sendingReport ? "발송 중..." : "등록된 이메일로 보내기"}
+                      </button>
+                      <span className="text-xs text-slate-500">
+                        {selectedStudent?.email ? `받는 사람: ${selectedStudent.email}` : "등록된 이메일 없음"}
+                      </span>
+                      {reportSendInfo && !reportSendInfo.emailConfigured && (
+                        <span className="w-full text-xs text-amber-700">
+                          메일 발송이 아직 설정되지 않았습니다. 학생·학부모는 리포트 메뉴에서 같은 비교 결과를 볼 수 있습니다.
+                        </span>
+                      )}
+                      {reportMessage && (
+                        <span className={`w-full text-xs font-medium ${reportMessage.ok ? "text-emerald-700" : "text-rose-600"}`}>
+                          {reportMessage.text}
+                        </span>
+                      )}
+                      {reportSendInfo && reportSendInfo.sends.length > 0 && (
+                        <span className="w-full text-xs text-slate-400">
+                          발송 이력:{" "}
+                          {reportSendInfo.sends
+                            .map((s) => `${s.cycle === 0 ? "기준" : `${s.cycle * 4}주차`} (${formatKstDate(s.created_at)})`)
+                            .join(", ")}
+                        </span>
+                      )}
+                    </div>
+                  }
+                />
 
                 {/* 결제 현황 */}
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

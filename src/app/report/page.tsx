@@ -19,6 +19,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import GrowthTrendCharts from "@/components/ui/GrowthTrendCharts";
+import ProgressComparison from "@/components/ProgressComparison";
 import { pickReliableLatest } from "@/lib/reading-results";
 
 function ClientPart() {
@@ -172,6 +173,9 @@ function ClientPart() {
             </div>
           </div>
         )}
+
+        {/* ✅ 4주 성장 비교 */}
+        {results.length > 0 && <ProgressComparison results={results} audience="parent" />}
 
         {/* ✅ 성장 추이 (무료) */}
         <GrowthTrendCharts results={results} />
