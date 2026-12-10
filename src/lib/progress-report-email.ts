@@ -8,6 +8,7 @@ import {
   formatDelta,
   formatKstDate,
   formatMetric,
+  keyCheckpoints,
   summarizeProgress,
   type ProgressReport,
 } from "./progress-report";
@@ -31,7 +32,7 @@ export function renderProgressReportEmail(opts: {
   const latest = report.latest!;
   const subject = `[Read English Better] ${studentName} 학생 ${latest.weekLabel} 성장 비교 리포트`;
 
-  const cols = report.checkpoints;
+  const cols = keyCheckpoints(report.checkpoints);
   const head = cols
     .map(
       (c) =>
@@ -69,7 +70,7 @@ export function renderProgressReportEmail(opts: {
         ? `<div style="margin-top:16px;background:#f1f5f9;border-radius:12px;padding:16px;font-size:14px;line-height:1.6;color:#334155"><b>최근 테스트 코멘트</b><br>${esc((latest.result as { ai_comment?: string }).ai_comment!)}</div>`
         : ""
     }
-    <a href="${APP_URL}/report" style="display:inline-block;margin-top:20px;background:#4f46e5;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px">리포트에서 자세히 보기</a>
+    <a href="${APP_URL}/growth" style="display:inline-block;margin-top:20px;background:#4f46e5;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px">성장 리포트에서 자세히 보기</a>
     <p style="margin:16px 0 0;font-size:12px;color:#94a3b8;line-height:1.6">첫 테스트를 기준으로 4주마다 결과를 비교합니다. 지문이 너무 어려웠던 결과는 비교에서 제외됩니다.${
       report.due.kind !== "no_baseline" ? ` 다음 테스트 예정일: ${formatKstDate(report.due.dueDate)}` : ""
     }</p>

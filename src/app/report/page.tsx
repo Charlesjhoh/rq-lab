@@ -17,9 +17,8 @@ import {
   Calendar,
   Sparkles,
   ArrowRight,
+  TrendingUp,
 } from "lucide-react";
-import GrowthTrendCharts from "@/components/ui/GrowthTrendCharts";
-import ProgressComparison from "@/components/ProgressComparison";
 import { pickReliableLatest } from "@/lib/reading-results";
 
 function ClientPart() {
@@ -174,11 +173,17 @@ function ClientPart() {
           </div>
         )}
 
-        {/* ✅ 4주 성장 비교 */}
-        {results.length > 0 && <ProgressComparison results={results} audience="parent" />}
-
-        {/* ✅ 성장 추이 (무료) */}
-        <GrowthTrendCharts results={results} />
+        {/* ✅ 성장 리포트(4주 비교 + 추이)는 /growth로 분리 */}
+        <button
+          onClick={() => router.push("/growth")}
+          className="flex w-full items-center justify-between rounded-3xl border border-slate-200 bg-white px-6 py-5 text-left shadow-sm transition-colors hover:bg-slate-50 sm:px-10"
+        >
+          <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+            <TrendingUp className="h-5 w-5 text-indigo-500" aria-hidden={true} />
+            성장 리포트에서 4주 비교와 성장 추이 보기
+          </span>
+          <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden={true} />
+        </button>
 
         {/* ✅ CTA */}
         <div className="overflow-hidden rounded-3xl border border-amber-200 bg-amber-50 shadow-sm">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CalendarClock, TrendingUp, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 import {
   buildProgressReport,
@@ -7,6 +8,7 @@ import {
   formatDelta,
   formatKstDate,
   formatMetric,
+  keyCheckpoints,
   summarizeProgress,
   type ProgressResult,
 } from "@/lib/progress-report";
@@ -34,7 +36,10 @@ function DeltaBadge({ value, digits }: { value: number | null; digits: number })
 }
 
 export default function ProgressComparison({ results, actions, audience = "teacher" }: Props) {
+  const [showAll, setShowAll] = useState(false);
   const report = buildProgressReport(results);
+  const columns = showAll ? report.checkpoints : keyCheckpoints(report.checkpoints);
+  const canExpand = report.checkpoints.length > keyCheckpoints(report.checkpoints).length;
   const due = report.due;
   const dueCls =
     due.kind === "overdue"
@@ -65,36 +70,36 @@ export default function ProgressComparison({ results, actions, audience = "teach
             <table className="w-full min-w-[420px] text-sm">
               <thead>
                 <tr className="border-b border-slate-100 text-xs text-slate-500">
-                  <th className="py-2 text-left font-medium">항목</th>
-                  {report.checkpoints.map((c) => (
-                    <th key={c.cycle} className="py-2 text-right font-medium">
+                  <th className="whitespace-nowrap py-2 text-left font-medium">항목</th>
+                  {columns.map((c) => (
+                    <th key={c.cycle} className="whitespace-nowrap py-2 pl-5 text-right font-medium">
                       {c.weekLabel}
                       <div className="font-normal text-slate-400">{formatKstDate(c.result.created_at)}</div>
                     </th>
                   ))}
-                  {report.hasComparison && <th className="py-2 text-right font-medium">기준 대비</th>}
-                  {report.checkpoints.length >= 3 && <th className="py-2 text-right font-medium">직전 대비</th>}
+                  {report.hasComparison && <th className="whitespace-nowrap py-2 pl-5 text-right font-medium">기준 대비</th>}
+                  {report.checkpoints.length >= 3 && <th className="whitespace-nowrap py-2 pl-5 text-right font-medium">직전 대비</th>}
                 </tr>
               </thead>
               <tbody>
                 {report.deltas.map((d) => (
                   <tr key={d.key} className="border-b border-slate-50 last:border-0">
-                    <td className="py-2 text-slate-600">{d.label}</td>
-                    {report.checkpoints.map((c) => {
+                    <td className="whitespace-nowrap py-2 text-slate-600">{d.label}</td>
+                    {columns.map((c) => {
                       const v = c.result[d.key];
                       return (
-                        <td key={c.cycle} className="py-2 text-right tabular-nums text-slate-900">
+                        <td key={c.cycle} className="whitespace-nowrap py-2 pl-5 text-right tabular-nums text-slate-900">
                           {formatMetric(typeof v === "number" ? v : null, d.digits, d.unit)}
                         </td>
                       );
                     })}
                     {report.hasComparison && (
-                      <td className="py-2 text-right">
+                      <td className="whitespace-nowrap py-2 pl-5 text-right">
                         <DeltaBadge value={d.sinceBaseline} digits={d.digits} />
                       </td>
                     )}
                     {report.checkpoints.length >= 3 && (
-                      <td className="py-2 text-right">
+                      <td className="whitespace-nowrap py-2 pl-5 text-right">
                         <DeltaBadge value={d.sincePrevious} digits={d.digits} />
                       </td>
                     )}
@@ -103,6 +108,16 @@ export default function ProgressComparison({ results, actions, audience = "teach
               </tbody>
             </table>
           </div>
+        )}
+
+        {canExpand && (
+          <button
+            type="button"
+            onClick={() => setShowAll(!showAll)}
+            className="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+          >
+            {showAll ? "간단히 보기" : `전체 회차 보기 (${report.checkpoints.length}회)`}
+          </button>
         )}
 
         <p className="mt-3 text-xs leading-relaxed text-slate-400">

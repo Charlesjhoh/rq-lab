@@ -552,7 +552,7 @@ export default function TeacherPage() {
                       </span>
                       {reportSendInfo && !reportSendInfo.emailConfigured && (
                         <span className="w-full text-xs text-amber-700">
-                          메일 발송이 아직 설정되지 않았습니다. 학생·학부모는 리포트 메뉴에서 같은 비교 결과를 볼 수 있습니다.
+                          메일 발송이 아직 설정되지 않았습니다. 학생·학부모는 성장 리포트 메뉴에서 같은 비교 결과를 볼 수 있습니다.
                         </span>
                       )}
                       {reportMessage && (

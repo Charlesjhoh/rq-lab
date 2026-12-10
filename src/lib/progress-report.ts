@@ -172,6 +172,11 @@ export function buildProgressReport<T extends ProgressResult>(
   return { baseline, checkpoints, latest, previous, deltas, due, hasComparison };
 }
 
+// 회차가 쌓이면 표가 너무 넓어지므로 기본은 기준·직전·최신만 보여준다.
+export function keyCheckpoints<T extends ProgressResult>(checkpoints: Checkpoint<T>[]): Checkpoint<T>[] {
+  return checkpoints.length <= 3 ? checkpoints : [checkpoints[0], ...checkpoints.slice(-2)];
+}
+
 export function formatMetric(v: number | null, digits: number, unit = "") {
   if (v == null) return "-";
   return `${digits ? v.toFixed(digits) : Math.round(v)}${unit}`;

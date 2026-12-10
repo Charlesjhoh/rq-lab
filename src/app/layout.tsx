@@ -4,7 +4,7 @@ import "./globals.css";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase-client";
 import { useEffect, useState } from "react";
-import { BookOpen, FileText, LogOut, LogIn, Wallet, Users, BarChart3, School } from "lucide-react";
+import { BookOpen, FileText, LogOut, LogIn, Wallet, Users, BarChart3, School, TrendingUp } from "lucide-react";
 import Footer from "./components/Footer";
 
 export default function RootLayout({
@@ -76,7 +76,7 @@ useEffect(() => {
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
             <button
               onClick={() => router.push("/")}
-              className="flex items-center gap-2.5"
+              className="flex shrink-0 items-center gap-2.5"
             >
               <span className="hidden h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white sm:flex">
                 <BookOpen className="h-5 w-5" aria-hidden={true} />
@@ -89,7 +89,7 @@ useEffect(() => {
               </span>
             </button>
 
-            <nav className="flex items-center gap-2">
+            <nav className="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap sm:gap-2 [&>button]:shrink-0">
               <button
                 onClick={() => {
                   if (!userId) {
@@ -102,6 +102,14 @@ useEffect(() => {
               >
                 <FileText className="h-4 w-4" aria-hidden={true} />
                 리포트
+              </button>
+
+              <button
+                onClick={() => router.push(userId ? "/growth" : "/login")}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              >
+                <TrendingUp className="h-4 w-4" aria-hidden={true} />
+                성장 리포트
               </button>
 
               {userId && (
